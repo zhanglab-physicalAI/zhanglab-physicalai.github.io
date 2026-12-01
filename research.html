@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Research | Zhang Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<style>
+  /* Layout: one reading column for statements, a label rail on the left for
+     each section, and ruled rows for research areas, people and courses. */
+  /* Light only. Cool white with Carnegie Red (#C41230) as the single accent. */
+  :root {
+    --bg:#EBECEE; --surface:#F7F7F8; --raised:#FFFFFF; --ink:#16171A; --soft:#63646B; --line:rgba(22,23,26,.14);
+    --accent:#C41230; --accent-soft:#F7E4E7;
+    --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Inter","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color-scheme:light;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg); }
+  a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  a:hover { text-decoration-color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding-left:max(24px, env(safe-area-inset-left,0px)); padding-right:max(24px, env(safe-area-inset-right,0px)); }
+  h1,h2,h3 { font-family:var(--serif); font-weight:500; text-wrap:balance; margin:0; }
+  p { margin:0; text-wrap:pretty; }
+
+  /* University wordmark, unaltered, on white with clear space around it. */
+  .roof { background:var(--raised); border-bottom:1px solid var(--line); }
+  .roof .wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:13px; }
+  .roof img { display:block; height:24px; width:auto; }
+  .roof .dept { font-size:13.5px; color:var(--soft); text-decoration:none; text-align:right; }
+  .roof .dept:hover { color:var(--ink); }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; }
+  footer img { display:block; height:18px; width:auto; }
+  /* The university strip and the menu stay on screen together while scrolling. */
+  .top { position:sticky; top:env(safe-area-inset-top,0px); z-index:9; }
+  nav { background:var(--bg); border-bottom:1px solid var(--line); }
+  [id] { scroll-margin-top:124px; }
+  nav .wrap { display:flex; align-items:center; gap:22px; height:50px; overflow-x:auto; scrollbar-width:none; }
+  nav .wrap::-webkit-scrollbar { display:none; }
+  nav a { font-size:14px; color:var(--soft); text-decoration:none; white-space:nowrap; flex-shrink:0; }
+  nav a:hover { color:var(--ink); }
+  nav .brand { display:flex; align-items:center; gap:10px; margin-right:auto; color:var(--ink); font-family:var(--serif); font-size:18px; }
+
+  .hero { padding-block:84px 56px; }
+  .hero h1 { font-size:clamp(38px, 5.4vw, 64px); line-height:1.04; letter-spacing:-.018em; max-width:14ch; }
+  .hero .deck { font-family:var(--serif); font-size:clamp(20px, 2.3vw, 24px); line-height:1.5; max-width:34ch; margin-top:28px; }
+  .hero .cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:36px; margin-top:44px; padding-top:28px; border-top:1px solid var(--line); }
+  .hero .cols p { color:var(--soft); font-size:16.5px; }
+
+
+  section.block { display:grid; grid-template-columns:200px minmax(0,1fr); gap:10px 48px; padding-block:52px; border-top:1px solid var(--line); }
+  section.block > h2 { font-size:28px; line-height:1.15; }
+  .intro { font-family:var(--serif); font-size:19px; line-height:1.6; max-width:66ch; }
+
+  .areas { margin-top:30px; counter-reset:area; }
+  .area { display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 16px; padding:24px 0; border-top:1px solid var(--line); counter-increment:area; }
+  .area::before { content:counter(area, decimal-leading-zero); font-size:13px; font-weight:600; color:var(--accent); padding-top:5px; font-variant-numeric:tabular-nums; }
+  .area h3 { font-size:23px; line-height:1.2; }
+  .area p { grid-column:2; color:var(--soft); max-width:68ch; margin-top:4px; }
+
+  .label { font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; }
+  .label:first-child { margin-top:0; }
+  .pi { display:grid; grid-template-columns:96px minmax(0,1fr); gap:22px; padding:22px; background:var(--raised); border:1px solid var(--line); border-radius:8px; }
+  .mono { width:96px; height:96px; border-radius:6px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:34px; }
+  .pi h3 { font-size:24px; }
+  .pi .meta { color:var(--soft); font-size:14.5px; margin-top:2px; }
+  .pi .bio { margin-top:12px; font-size:15.5px; max-width:70ch; }
+  .people { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:0 28px; list-style:none; padding:0; margin:0; }
+  .people li { padding:12px 0; border-top:1px solid var(--line); min-width:0; }
+  .people .n { font-weight:500; }
+  .people .e { display:block; font-size:13.5px; color:var(--soft); overflow-wrap:anywhere; text-decoration:none; }
+  .people a.e:hover { color:var(--ink); }
+  .people .e.co { display:inline; font-size:14.5px; }
+
+  .course { padding:24px 0; border-top:1px solid var(--line); }
+  .course:first-child { border-top:0; padding-top:0; }
+  .course h3 { font-size:22px; line-height:1.25; }
+  .course .facts { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:13.5px; color:var(--soft); margin:6px 0 10px; }
+  .course p { max-width:74ch; font-size:15.5px; }
+  .course p + p { margin-top:10px; color:var(--soft); }
+
+  .cta { font-family:var(--serif); font-size:21px; line-height:1.55; max-width:56ch; }
+  h3.sub { font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:26px 0 8px; }
+  .pubs { list-style:none; margin:0 0 26px; padding:0; }
+  .pubs li { padding:16px 0; border-top:1px solid var(--line); max-width:78ch; }
+  .pubs li:first-child { border-top:0; padding-top:0; }
+  .pubs .pt { display:block; font-family:var(--serif); font-size:19px; line-height:1.35; text-decoration:none; }
+  .pubs .pt:hover { text-decoration:underline; text-decoration-color:var(--accent); }
+  .pubs .pa, .pubs .pv { display:block; font-size:14px; color:var(--soft); margin-top:3px; }
+  .pubs .pv { color:var(--ink); }
+  .pubgo { font-size:15.5px; color:var(--soft); }
+  .pubgo a { color:var(--ink); }
+
+  footer { border-top:1px solid var(--line); padding-block:30px 60px; color:var(--soft); font-size:13.5px; }
+
+  @media (max-width:780px) {
+    .wrap { padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+    .hero { padding-block:48px 36px; }
+    .roof img { height:18px; }
+    .roof .dept { font-size:12px; }
+    .hero .cols { grid-template-columns:1fr; gap:16px; }
+    .hero .lead { grid-template-columns:1fr; gap:28px; }
+    section.block { grid-template-columns:1fr; padding-block:38px; }
+    .pi { grid-template-columns:1fr; }
+    .area { grid-template-columns:32px minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+  figure { margin:0; }
+  figure.wide { margin-top:40px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); }
+  figure.wide.first { margin:0 0 30px; }
+  figure.wide img { display:block; width:100%; height:auto; }
+  .hero .lead { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:48px; align-items:center; }
+  .hero figure.photo { margin:0; }
+  .hero figure.photo img { aspect-ratio:4/3; object-fit:cover; object-position:50% 70%; }
+  /* Placeholders mark where a figure or photo should go. Remove before launch. */
+  .ph { display:flex; align-items:center; justify-content:center; border:1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius:8px; background:var(--surface); color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; text-align:center; padding:10px; }
+  .area { grid-template-columns:44px minmax(0,1fr) 230px; }
+  .area h3 { grid-column:2; }
+  .area .ph { grid-column:3; grid-row:1 / span 2; aspect-ratio:4/3; align-self:start; margin-left:20px; }
+  .portrait { width:112px; height:auto; aspect-ratio:400/460; object-fit:cover; border-radius:6px; display:block; }
+  .pi { grid-template-columns:112px minmax(0,1fr); }
+  .people li { display:flex; align-items:center; gap:12px; }
+  .people .av { width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0; display:block; }
+  .people .ph2 { display:flex; align-items:center; justify-content:center; border:1px dashed color-mix(in srgb, var(--ink) 35%, transparent); color:var(--soft); font-size:13px; font-weight:600; letter-spacing:.04em; background:var(--surface); }
+  .people .who { min-width:0; }
+  @media (max-width:780px) {
+    .area { grid-template-columns:32px minmax(0,1fr); }
+    .area .ph { grid-column:2; grid-row:auto; margin:12px 0 0; max-width:320px; }
+    .pi { grid-template-columns:1fr; }
+  }
+  /* Phones. Kept last so these win over the desktop rules above. */
+  .roof .lab { display:none; font-family:var(--serif); font-size:17px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  @media (max-width:780px) {
+    .hero .lead { grid-template-columns:1fr; gap:24px; }
+    .hero h1 { max-width:none; }
+    .hero .deck { max-width:none; }
+    .roof .dept, nav .brand { display:none; }
+    .roof .lab { display:block; }
+    .roof .wrap { padding-block:11px; }
+    nav .wrap { gap:18px; height:44px; }
+    nav a { font-size:14.5px; }
+    .area .ph { aspect-ratio:16/9; max-width:none; }
+    .people .e { padding:3px 0; }
+    .people a.e { padding:5px 0; }
+    section.block > h1 { font-size:30px; }
+    [id] { scroll-margin-top:100px; }
+  }
+
+  /* Multi-page build: footer sits at the bottom of short pages. */
+  body { min-height:100vh; display:flex; flex-direction:column; }
+  main { flex:1; width:100%; }
+  nav a.on { color:var(--ink); box-shadow:inset 0 -2px 0 var(--accent); }
+  nav a:not(.brand) { align-self:stretch; display:flex; align-items:center; }
+  main > section.block:first-child { border-top:0; }
+  section.block > h1 { font-family:var(--serif); font-weight:500; font-size:34px; line-height:1.15; }
+</style>
+</head>
+<body>
+<div style="font:13px/1.4 Inter,Segoe UI,sans-serif;background:#16171A;color:#ECEDEF;padding:7px 16px;text-align:center">Draft for review. Not the official lab website.</div>
+<div class="top">
+<div class="roof">
+  <div class="wrap">
+    <a href="https://www.cmu.edu/" target="_blank" rel="noopener"><img src="img/cmu-wordmark.png" alt="Carnegie Mellon University" width="1002" height="92"></a>
+    <a class="dept" href="https://www.ece.cmu.edu/" target="_blank" rel="noopener">Electrical and Computer Engineering</a>
+    <a class="lab" href="index.html">Zhang Lab</a>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      Zhang Lab
+    </a>
+    <a href="index.html">Home</a>
+    <a href="research.html" class="on" aria-current="page">Research</a>
+    <a href="people.html">People</a>
+    <a href="teaching.html">Teaching</a>
+    <a href="publication.html">Publication</a>
+    <a href="join.html">Join Us</a>
+  </div>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="block" id="research">
+  <h1>Research</h1>
+  <div>
+    <p class="intro">Advancing computing begins with rethinking its physical foundations. It requires advances in the materials that encode information, the devices that manipulate it, and the architectures that organize its processing. Our research addresses these interconnected challenges by exploring emerging semiconductors, unconventional computing architectures, and the integration of sensing and computation. Through innovations across these layers, we seek to overcome the limitations of conventional computing and unlock fundamentally new computational capabilities.</p>
+    <div class="areas">
+      <div class="area">
+        <h3>Computing Beyond Silicon</h3>
+        <p>Semiconductors provide the material foundation of modern computing. While silicon has enabled decades of extraordinary technological progress, its intrinsic physical properties impose fundamental constraints on transistor scaling and energy efficiency. We explore emerging semiconductors, novel device architectures, and advanced fabrication technologies to transcend these constraints and extend computing into regimes inaccessible to silicon.</p>
+        <div class="ph" role="img" aria-label="Image placeholder"><span>Image placeholder</span></div>
+      </div>
+      <div class="area">
+        <h3>Computing Beyond von Neumann Architectures</h3>
+        <p>Conventional von Neumann computing architectures physically separate memory and computation, requiring information to move continuously between them. This separation increasingly constrains computing performance and energy efficiency, particularly in data-intensive artificial intelligence applications. We explore unconventional devices and computing architectures that bring memory and computation together, harnessing intrinsic physical processes in materials and devices to enable more efficient information processing.</p>
+        <div class="ph" role="img" aria-label="Image placeholder"><span>Image placeholder</span></div>
+      </div>
+      <div class="area">
+        <h3>In-Sensor Computing for Physical AI</h3>
+        <p>Intelligence in the physical world requires more than computation. It requires the ability to perceive, interpret, and respond to the environment. Conventional sensory systems separate sensing from computation, creating substantial data movement, latency and energy overhead. We explore materials, devices and integrated systems that embed computational capabilities directly into sensory hardware, enabling efficient perception and real-time interaction with the physical world.</p>
+        <div class="ph" role="img" aria-label="Image placeholder"><span>Image placeholder</span></div>
+      </div>
+      <div class="area">
+        <h3>AI for Semiconductor Discovery</h3>
+        <p>The development of new semiconductor technologies involves navigating an enormously complex design space spanning materials, device structures, and fabrication processes. We explore AI-driven approaches that integrate physical knowledge, computational modeling, and experimental data to accelerate scientific discovery and engineering innovation. Our goal is to establish a new paradigm for semiconductor research, where artificial intelligence helps discover and engineer the physical foundations of future computing.</p>
+        <div class="ph" role="img" aria-label="Image placeholder"><span>Image placeholder</span></div>
+      </div>
+      <div class="area">
+        <h3>Optical Information Engineering</h3>
+        <p>Light provides a powerful medium for encoding, transmitting, and processing information. We investigate emerging materials and reconfigurable photonic devices to actively control the generation, propagation, and detection of light, enabling new capabilities in optical sensing, imaging, and information processing.</p>
+        <div class="ph" role="img" aria-label="Image placeholder"><span>Image placeholder</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/cmu-wordmark.png" alt="Carnegie Mellon University" width="1002" height="92">
+    <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
+  </div>
+</footer>
+<script>
+  // On a phone the menu scrolls sideways: bring the current page's item into view.
+  (function () {
+    var on = document.querySelector('nav a.on'), bar = document.querySelector('nav .wrap');
+    if (on && bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+    }
+  })();
+</script>
+</body>
+</html>
