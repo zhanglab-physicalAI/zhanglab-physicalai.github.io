@@ -1,0 +1,305 @@
+/* Zhang Lab site styles. Design from the Nov 2026 draft (jingyi-z.github.io/zhanglab_website_draft),
+   moved out of the pages into one shared file. Zhang Lab additions are at the end. */
+
+/* Layout: one reading column for statements, a label rail on the left for
+   each section, and ruled rows for research areas, people and courses. */
+/* Light only. Cool white with Carnegie Red (#C41230) as the single accent. */
+:root {
+  --bg:#EBECEE; --surface:#F7F7F8; --raised:#FFFFFF; --ink:#16171A; --soft:#63646B; --line:rgba(22,23,26,.14);
+  --accent:#C41230; --accent-soft:#F7E4E7;
+  /* CMU brand typefaces (brand.cmu.edu/visual-identity/typefaces): Open Sans and Source Serif Pro,
+     with Helvetica and Times as the substitutes the standard names */
+  --serif:"Source Serif Pro",Times,"Times New Roman",serif;
+  --sans:"Open Sans",Helvetica,Arial,sans-serif;
+  /* the page margin grows with big screens; --under-bars is the space the sticky bars take, for jumps and pinned headings */
+  --side:clamp(24px, 3vw, 56px); --under-bars:124px;
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+/* iOS Safari otherwise enlarges the text by itself when the phone is turned sideways. */
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg); }
+a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+a:hover { text-decoration-color:var(--accent); }
+.wrap { max-width:1680px; margin:0 auto; padding-left:max(var(--side), env(safe-area-inset-left,0px)); padding-right:max(var(--side), env(safe-area-inset-right,0px)); }
+h1,h2,h3 { font-family:var(--serif); font-weight:400; text-wrap:balance; margin:0; }
+p { margin:0; text-wrap:pretty; }
+
+/* University wordmark, unaltered, on white with clear space around it. */
+.roof { background:var(--raised); border-bottom:1px solid var(--line); }
+.roof .wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+/* The strip's height comes from its links' padding, so the whole strip height is their touch area. */
+.roof .wrap > a { padding-block:13px; }
+.roof img { display:block; height:24px; width:auto; }
+.roof .dept { font-size:13.5px; color:var(--soft); text-decoration:none; text-align:right; }
+.roof .dept:hover { color:var(--ink); }
+footer .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; }
+footer img { display:block; height:18px; width:auto; }
+/* The university strip and the menu stay on screen together while scrolling. */
+.top { position:sticky; top:env(safe-area-inset-top,0px); z-index:9; }
+nav { background:var(--bg); border-bottom:1px solid var(--line); }
+[id] { scroll-margin-top:var(--under-bars); }
+nav .wrap { display:flex; align-items:center; gap:22px; height:50px; overflow-x:auto; scrollbar-width:none; }
+nav .wrap::-webkit-scrollbar { display:none; }
+nav a { font-size:14px; color:var(--soft); text-decoration:none; white-space:nowrap; flex-shrink:0; }
+nav a:hover { color:var(--ink); }
+nav .brand { display:flex; align-items:center; gap:10px; margin-right:auto; color:var(--ink); font-family:var(--serif); font-size:18px; }
+
+.hero { padding-block:84px 56px; }
+.hero h1 { font-size:clamp(38px, 5.4vw, 64px); line-height:1.04; letter-spacing:-.018em; max-width:14ch; }
+.hero .deck { font-family:var(--serif); font-size:clamp(20px, 2.3vw, 24px); line-height:1.5; max-width:34ch; margin-top:28px; }
+.hero .cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:36px; margin-top:44px; padding-top:28px; border-top:1px solid var(--line); }
+.hero .cols p { color:var(--soft); font-size:16.5px; max-width:60ch; }
+
+
+/* One column until the screen is wide enough for the label rail (see the wide-screen rules at the end). */
+section.block { display:grid; grid-template-columns:minmax(0,1fr); gap:10px 48px; padding-block:52px; border-top:1px solid var(--line); }
+section.block > h2 { font-size:28px; line-height:1.15; }
+.intro { font-family:var(--serif); font-size:19px; line-height:1.6; max-width:66ch; }
+
+.areas { margin-top:30px; counter-reset:area; }
+.area { display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 16px; padding:24px 0; border-top:1px solid var(--line); counter-increment:area; }
+.area::before { content:counter(area, decimal-leading-zero); font-size:13px; font-weight:600; color:var(--accent); padding-top:5px; font-variant-numeric:tabular-nums; }
+.area h3 { font-size:23px; line-height:1.2; }
+.area p { grid-column:2; color:var(--soft); max-width:62ch; margin-top:4px; }
+
+.label { font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; }
+.label:first-child { margin-top:0; }
+.pi { display:grid; grid-template-columns:96px minmax(0,1fr); gap:22px; padding:22px; background:var(--raised); border:1px solid var(--line); border-radius:8px; }
+.mono { width:96px; height:96px; border-radius:6px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:34px; }
+.pi h3 { font-size:24px; }
+.pi .meta { color:var(--soft); font-size:14.5px; margin-top:2px; }
+.pi .bio { margin-top:12px; font-size:15.5px; max-width:64ch; }
+.people { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:0 28px; list-style:none; padding:0; margin:0; }
+.people li { padding:12px 0; border-top:1px solid var(--line); min-width:0; }
+.people .n { font-weight:500; }
+.people .e { display:block; font-size:13.5px; color:var(--soft); overflow-wrap:anywhere; text-decoration:none; }
+.people a.e:hover { color:var(--ink); }
+.people .e.co { display:inline; font-size:14.5px; }
+
+.course { padding:24px 0; border-top:1px solid var(--line); }
+.course:first-child { border-top:0; padding-top:0; }
+.course h3 { font-size:22px; line-height:1.25; }
+.course .facts { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:13.5px; color:var(--soft); margin:6px 0 10px; }
+.course p { font-size:15.5px; }
+.course p + p { margin-top:10px; color:var(--soft); }
+
+.cta { font-family:var(--serif); font-size:21px; line-height:1.55; max-width:56ch; }
+h3.sub { font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:26px 0 8px; }
+.pubs { list-style:none; margin:0 0 26px; padding:0; }
+.pubs li { padding:16px 0; border-top:1px solid var(--line); max-width:78ch; }
+.pubs li:first-child { border-top:0; padding-top:0; }
+.pubs .pt { display:block; font-family:var(--serif); font-size:19px; line-height:1.35; text-decoration:none; }
+.pubs .pt:hover { text-decoration:underline; text-decoration-color:var(--accent); }
+.pubs .pa, .pubs .pv { display:block; font-size:14px; color:var(--soft); margin-top:3px; }
+.pubs .pv { color:var(--ink); }
+.pubgo { font-size:15.5px; color:var(--soft); }
+.pubgo a { color:var(--ink); }
+
+footer { border-top:1px solid var(--line); padding-block:30px 60px; color:var(--soft); font-size:13.5px; }
+
+@media (max-width:780px) {
+  :root { --side:16px; }
+  .hero { padding-block:48px 36px; }
+  .roof img { height:18px; }
+  .roof .dept { font-size:12px; }
+  .hero .cols { grid-template-columns:1fr; gap:16px; }
+  .hero .lead { grid-template-columns:1fr; gap:28px; }
+  section.block { padding-block:38px; }
+  .pi { grid-template-columns:1fr; }
+  .area { grid-template-columns:32px minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+figure { margin:0; }
+figure.wide { margin-top:40px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); }
+figure.wide.first { margin:0 0 30px; }
+figure.wide img { display:block; width:100%; height:auto; }
+/* The group photo (1400x934, so 1.5 times as wide as tall) is never taller than the screen below the pinned bars. */
+#people figure.wide.first { max-width:calc((100vh - var(--under-bars)) * 1.5); max-width:calc((100svh - var(--under-bars)) * 1.5); }
+.hero .lead { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:48px; align-items:center; }
+.hero figure.photo { margin:0; }
+.hero figure.photo img { aspect-ratio:4/3; object-fit:cover; object-position:50% 70%; }
+/* Placeholders mark where a figure or photo should go. Remove before launch. */
+.ph { display:flex; align-items:center; justify-content:center; border:1px dashed rgba(22,23,26,.35); border-radius:8px; background:var(--surface); color:var(--soft); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; text-align:center; padding:10px; }
+.area { grid-template-columns:44px minmax(0,1fr) 230px; }
+.area h3 { grid-column:2; }
+.area > :is(.ph, .zoom) { grid-column:3; grid-row:1 / span 2; align-self:center; margin-left:20px; }
+.area .ph { aspect-ratio:4/3; }
+/* A real figure keeps its own shape: never wider than its slot, a tall one held to 480px. Its link (a click opens it
+   full size) shrinks to the picture, so the empty slot beside a narrow one is not clickable. */
+.area > .zoom { display:block; justify-self:start; cursor:zoom-in; }
+.area .zoom img { display:block; width:auto; height:auto; max-width:100%; max-height:480px; border-radius:8px; }
+.portrait { width:112px; height:auto; aspect-ratio:400/460; object-fit:cover; border-radius:6px; display:block; }
+.pi { grid-template-columns:112px minmax(0,1fr); }
+.people li { display:flex; align-items:center; gap:12px; }
+.people .av { width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0; display:block; }
+.people .ph2 { display:flex; align-items:center; justify-content:center; border:1px dashed color-mix(in srgb, var(--ink) 35%, transparent); color:var(--soft); font-size:13px; font-weight:600; letter-spacing:.04em; background:var(--surface); }
+.people .who { min-width:0; }
+@media (max-width:780px) {
+  .area { grid-template-columns:32px minmax(0,1fr); }
+  .area > :is(.ph, .zoom) { grid-column:2; grid-row:auto; margin:12px 0 0; max-width:100%; }
+  .pi { grid-template-columns:1fr; }
+}
+/* Phones. Kept last so these win over the desktop rules above. */
+.roof .lab { display:none; font-family:var(--serif); font-size:17px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+@media (max-width:780px) {
+  .hero .lead { grid-template-columns:1fr; gap:24px; }
+  .hero h1 { max-width:none; }
+  .hero .deck { max-width:none; }
+  .roof .dept, nav .brand { display:none; }
+  .roof .lab { display:block; }
+  .roof .wrap > a { padding-block:11px; }
+  nav .wrap { gap:18px; height:44px; }
+  nav a { font-size:14.5px; }
+  .area .ph { aspect-ratio:16/9; max-width:none; }
+  .people .e { padding:3px 0; }
+  section.block > h1 { font-size:30px; }
+  :root { --under-bars:100px; }
+}
+
+/* Multi-page build: footer sits at the bottom of short pages. */
+/* svh: on iOS 100vh is the height with the toolbars hidden, which would push the footer below the screen. */
+body { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+main { flex:1; width:100%; }
+nav a.on { color:var(--ink); box-shadow:inset 0 -2px 0 var(--accent); }
+nav a:not(.brand) { align-self:stretch; display:flex; align-items:center; }
+main > section.block:first-child { border-top:0; }
+section.block > h1 { font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.15; }
+
+/* ---- Zhang Lab additions: pieces the draft does not have ---- */
+
+/* Buttons and text boxes default to the system font; they take the brand typefaces like everything else. */
+button, textarea { font-family:inherit; }
+
+/* Publication: edited by hand (tools/add_new_publications.py only adds new papers), one .pubs list per year.
+   Each paper is its text (.pp) with its figure (.pf) on the right, the smaller of the two centred against the larger. */
+.pubnote { font-size:14px; color:var(--soft); margin-bottom:4px; }
+.pubs .pa b { color:var(--ink); font-weight:600; }
+/* Titles and author lists keep a reading width (about 80 characters) however wide the text column gets. */
+.pubs .pt { max-width:37em; }
+.pubs .pa { max-width:58ch; }
+.pubs li { display:grid; grid-template-columns:minmax(0,1fr) clamp(180px, 30%, 380px); gap:0 32px; align-items:center; max-width:none; }
+/* Figures come in every shape: each keeps its own, inside the column and at most 280px tall. */
+.pubs .pf img { display:block; width:100%; height:auto; max-height:280px; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:var(--raised); }
+.pubs .pf figcaption { font-size:12px; color:var(--soft); margin-top:4px; text-align:right; }
+/* A missing figure keeps its slot, so the rows stay aligned and it is plain which papers still need one. */
+.pubs .pf.ph { aspect-ratio:2/1; }
+.pubgo { margin-top:8px; }
+/* Each paper's links (PDF, Google Scholar, Journal, Cite) and the Cite dialog's buttons share one small pill style. */
+.pubs .pl { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:10px; }
+.pubs .pl a, .pubs .pl button, .cite-tabs button, .cite-act button { font:inherit; font-size:13px; line-height:1; color:var(--ink); text-decoration:none; background:var(--raised); border:1px solid var(--line); border-radius:999px; padding:6px 11px; cursor:pointer; }
+.pubs .pl a:hover, .pubs .pl button:hover, .cite-tabs button:hover, .cite-act button:hover { border-color:var(--accent); color:var(--accent); }
+.cite-tabs button[aria-pressed="true"], .cite-act .cite-copy { background:var(--accent); border-color:var(--accent); color:#fff; }
+.cite-act .cite-copy:hover { color:#fff; }
+/* Cite dialog */
+.citebox { width:min(680px, calc(100vw - 32px)); max-height:calc(100svh - 32px); padding:0; border:1px solid var(--line); border-radius:10px; background:var(--raised); color:var(--ink); box-shadow:0 20px 60px rgba(22,23,26,.25); }
+.citebox::backdrop { background:rgba(22,23,26,.45); }
+.cite-in { padding:18px 22px 22px; }
+.cite-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.cite-top h2 { font-size:22px; }
+.cite-x { width:40px; height:40px; margin-right:-10px; font-size:26px; line-height:1; color:var(--soft); background:none; border:0; cursor:pointer; }
+.cite-x:hover { color:var(--ink); }
+.cite-paper { font-family:var(--serif); font-size:16px; line-height:1.4; color:var(--soft); margin:2px 0 14px; }
+.cite-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.cite-text { display:block; width:100%; min-height:150px; font:13px/1.5 var(--sans); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:10px 12px; resize:vertical; }
+.cite-act { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:12px; }
+.cite-done { font-size:13px; color:var(--soft); }
+/* Research picture viewer: the picture alone on a dark backdrop, as large as the window allows up to its own size */
+.zoombox { max-width:none; max-height:none; padding:0; border:0; background:none; overflow:visible; }
+.zoombox::backdrop { background:rgba(22,23,26,.85); }
+.zoombox img { display:block; width:auto; height:auto; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px); max-height:calc(100svh - 32px); border-radius:8px; cursor:zoom-out; }
+/* a large picture can reach under the close button, and the diagrams' corners are white: the dark disc keeps the x visible */
+.zoom-x { position:fixed; top:max(6px, env(safe-area-inset-top,0px)); right:max(6px, env(safe-area-inset-right,0px)); width:44px; height:44px; padding:0; font-size:30px; line-height:1; color:#fff; background:rgba(22,23,26,.6); border:0; border-radius:50%; cursor:pointer; }
+
+/* News */
+.news { list-style:none; margin:0; padding:0; }
+.news li { display:grid; grid-template-columns:130px minmax(0,1fr); gap:4px 24px; padding:16px 0; border-top:1px solid var(--line); max-width:80ch; }
+.news li:first-child { border-top:0; padding-top:0; }
+.news time { font-size:13.5px; color:var(--soft); font-variant-numeric:tabular-nums; padding-top:3px; }
+.news p { font-family:var(--serif); font-size:19px; line-height:1.45; }
+
+/* Contact */
+.contact p:not(.label) { font-size:16px; line-height:1.7; }
+.maps { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; margin-top:40px; align-items:start; }
+.maps figure.wide { margin:0; }
+
+/* Teaching: course picture on the left, centered against the course text */
+.course.has-img { display:grid; grid-template-columns:220px minmax(0,1fr); gap:0 32px; align-items:center; }
+.course .course-img { display:block; width:100%; height:auto; border-radius:6px; }
+
+@media (max-width:780px) {
+  .pubs li { grid-template-columns:1fr; gap:12px; }
+  .pubs .pf { max-width:360px; }
+  /* stacked under the text, an empty slot only adds scrolling */
+  .pubs .pf.ph { display:none; }
+  .news li { grid-template-columns:1fr; }
+  .maps { grid-template-columns:1fr; }
+  .course.has-img { grid-template-columns:1fr; gap:14px; }
+  .course .course-img { max-width:280px; }
+}
+
+/* Touch: taller targets for links inside sentences (the padding does not move the lines) and for the people e-mails. */
+p a { padding-block:3px; }
+.pubs .pf figcaption a { padding-block:5px; }
+.people a.e { padding-block:1px; }
+@media (pointer:coarse) {
+  .people a.e { padding:5px 0; }
+  .pubs .pl a, .pubs .pl button, .cite-tabs button, .cite-act button { padding:9px 13px; }
+  /* iOS zooms the page into any text box set smaller than 16px when it is tapped */
+  .cite-text { font-size:16px; }
+}
+
+/* Once the PI card is wider than one reading column, the bio runs in two (each at least 20em) instead of leaving a blank strip. */
+@media (min-width:781px) {
+  .pi .bio { max-width:none; columns:2 20em; column-gap:40px; }
+}
+
+/* A phone on its side has about 330px of height: only the menu stays pinned, the university strip scrolls away. */
+@media (max-height:500px) {
+  :root { --under-bars:60px; }
+  .top { display:contents; }
+  nav { position:sticky; top:env(safe-area-inset-top,0px); z-index:9; }
+  nav .wrap { height:44px; }
+  .hero { padding-block:48px 36px; }
+}
+
+/* Wide screens: the label rail runs down the whole page. Publication years, people groups, research and course
+   titles and news dates sit in the rail beside what they head, and the content takes the rest of the width. */
+@media (min-width:1200px) {
+  section.block { --rail:clamp(200px, 13vw, 240px); --gutter:clamp(40px, 3.5vw, 64px); grid-template-columns:var(--rail) minmax(0,1fr); gap:36px var(--gutter); }
+  /* Unboxing the content column turns its children into grid items that can go into the rail; :where keeps this default weightless. */
+  section.block > div { display:contents; }
+  :where(section.block > div) > * { grid-column:2; }
+  section.block > div > :is(.label, h3.sub) { grid-column:1; align-self:start; margin:0; }
+  .pubs, .areas, .maps, figure.wide.first { margin:0; }
+  /* The year stays in view while its papers scroll by. A sticky grid item is held by the whole grid, not its row,
+     so each year covers the one before it with the page colour. */
+  #publication h3.sub { position:sticky; top:var(--under-bars); background:var(--bg); }
+
+  /* Rows that carry their own title or picture span the rail too, so it sits in the rail beside the text. */
+  .areas, .news, .course.has-img { grid-column:1 / -1; }
+  /* One row: number and title in the rail, text, figure. The shorter of text and figure is centred against the taller
+     (owner's rule), so the number rides on top of the title instead of in a row of its own. */
+  .area { grid-template-columns:var(--rail) minmax(0,1fr) minmax(0,.7fr); column-gap:var(--gutter); align-items:center; }
+  .area::before { display:none; }
+  .area h3::before { content:counter(area, decimal-leading-zero); display:block; margin-bottom:6px; font-family:var(--sans); font-size:13px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .area h3 { grid-area:1 / 1; }
+  .area p { grid-column:2; margin-top:0; }
+  .area > :is(.ph, .zoom) { grid-area:1 / 3; margin-left:0; }
+  /* closer to the height of the text beside it than 4:3 */
+  .area .ph { aspect-ratio:16/10; }
+
+  /* Course: the picture fills the rail, left of the title and text and centred against them (align-items in the base rule). */
+  .course.has-img { grid-template-columns:var(--rail) minmax(0,1fr); column-gap:var(--gutter); }
+
+  .news li { grid-template-columns:var(--rail) minmax(0,1fr); column-gap:var(--gutter); max-width:none; }
+  .news p { max-width:60ch; }
+}
+
+/* Big screens: the home page headline and lead grow with the wider page. */
+@media (min-width:1440px) {
+  .hero h1 { font-size:clamp(64px, 4.6vw, 84px); }
+  .hero .deck { font-size:clamp(24px, 1.45vw, 28px); }
+}

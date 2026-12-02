@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>News | Zhang Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div style="font:13px/1.4 var(--sans);background:#16171A;color:#ECEDEF;padding:7px 16px;text-align:center">Draft for review. Not the official lab website.</div>
+<div class="top">
+<div class="roof">
+  <div class="wrap">
+    <a href="https://www.cmu.edu/" target="_blank" rel="noopener"><img src="img/cmu-wordmark.png" alt="Carnegie Mellon University" width="1002" height="92"></a>
+    <a class="dept" href="https://www.ece.cmu.edu/" target="_blank" rel="noopener">Electrical and Computer Engineering</a>
+    <a class="lab" href="index.html">Zhang Lab</a>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      Zhang Lab
+    </a>
+    <a href="index.html">Home</a>
+    <a href="Research.html">Research</a>
+    <a href="Publications.html">Publication</a>
+    <a href="News.html" class="on" aria-current="page">News</a>
+    <a href="Team.html">People</a>
+    <a href="Teaching.html">Teaching</a>
+    <a href="Join.html">Join Us</a>
+    <a href="Contact.html">Contact</a>
+  </div>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="block" id="news">
+  <h1>Lab News</h1>
+  <div>
+    <p class="intro">News from the lab will be posted here.</p>
+    <!-- Add news newest first inside <ol class="news">...</ol> in place of the line above, one item each:
+         <li><time datetime="2026-12-01">Dec 1, 2026</time><p>What happened.</p></li> -->
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <img src="img/cmu-wordmark.png" alt="Carnegie Mellon University" width="1002" height="92">
+    <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
+  </div>
+</footer>
+<script>
+  // On a phone the menu scrolls sideways: bring the current page's item into view.
+  (function () {
+    var on = document.querySelector('nav a.on'), bar = document.querySelector('nav .wrap');
+    if (on && bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+    }
+  })();
+</script>
+</body>
+</html>
