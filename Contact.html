@@ -44,7 +44,7 @@
     <p class="label">Prof. Xu Zhang</p>
     <p>Department of Electrical and Computer Engineering<br>
     Carnegie Mellon University<br>
-    Email: <a href="mailto:xuzh@cmu.edu">xuzh@cmu.edu</a><br>
+    Email: <a class="mail" href="#">xuzh [at] cmu [dot] edu</a><br>
     Phone: (412) 268-3944<br>
     Address: REH 231, 5000 Forbes Avenue, Pittsburgh, PA, 15213<br>
     Lab Address: REH 102/104, 5000 Forbes Avenue, Pittsburgh, PA, 15213</p>
@@ -81,6 +81,16 @@
       bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
     }
   })();
+</script>
+<script>
+  // The address is written as "name [at] cmu [dot] edu" so address harvesters cannot read it from the page;
+  // a click turns the text back into the real address and opens the visitor's mail app.
+  document.querySelectorAll('a.mail').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      location.href = 'mailto:' + a.textContent.replace(' [at] ', '@').replace(/ \[dot\] /g, '.');
+    });
+  });
 </script>
 </body>
 </html>

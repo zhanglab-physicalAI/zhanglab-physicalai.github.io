@@ -43,7 +43,7 @@
   <div>
     <p class="cta">We are looking for highly motivated PhD students, postdoctoral researchers, master and undergraduate students. Our lab values curiosity, creativity, and a strong desire to push scientific and technological boundaries!</p>
     <h3 class="sub">How to Contact</h3>
-    <p class="cta">If you are interested in joining us, please email <a href="mailto:xuzh@cmu.edu">xuzh@cmu.edu</a> with your CV.</p>
+    <p class="cta">If you are interested in joining us, please email <a class="mail" href="#">xuzh [at] cmu [dot] edu</a> with your CV.</p>
   </div>
 </section>
 
@@ -63,6 +63,16 @@
       bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
     }
   })();
+</script>
+<script>
+  // The address is written as "name [at] cmu [dot] edu" so address harvesters cannot read it from the page;
+  // a click turns the text back into the real address and opens the visitor's mail app.
+  document.querySelectorAll('a.mail').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      location.href = 'mailto:' + a.textContent.replace(' [at] ', '@').replace(/ \[dot\] /g, '.');
+    });
+  });
 </script>
 </body>
 </html>
