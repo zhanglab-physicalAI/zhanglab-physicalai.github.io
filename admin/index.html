@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor | Zhang Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main id="signin" class="signin" hidden>
+  <div class="card">
+    <h1>Zhang Lab website</h1>
+    <p>Change the website's pages here. Nothing goes live until you press <b>Publish changes</b>.</p>
+    <p id="signin-msg" class="msg" role="alert" hidden></p>
+    <button type="button" id="gh" class="primary wide">Sign in with GitHub</button>
+    <p id="not-ready" class="help" hidden>Sign-in is not set up yet: admin/config.js still needs the GitHub App's Client ID and the sign-in helper's address (see admin/README.md).</p>
+    <button type="button" id="out" class="wide" hidden>Sign out</button>
+    <div id="local-box" class="local" hidden>
+      <button type="button" id="local" class="wide">Test on this computer</button>
+      <p class="help">Reads and writes the files in the folder this page is served from (by tools/serve.py). Nothing goes to GitHub.</p>
+    </div>
+  </div>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <div class="brand">Zhang Lab <small>site editor</small></div>
+    <nav id="tabs" class="tabs" aria-label="Pages"></nav>
+    <div class="acts">
+      <button type="button" id="all">All fields</button>
+      <button type="button" id="discard">Discard</button>
+      <button type="button" id="publish" class="primary">Publish changes <span id="count" class="count">0</span></button>
+      <div class="me">
+        <button type="button" id="me" aria-haspopup="true" aria-expanded="false"><img id="me-pic" alt=""><span id="me-name"></span></button>
+        <div id="menu" class="menu" hidden>
+          <a id="live" target="_blank" rel="noopener">Open the live site</a>
+          <a id="history" target="_blank" rel="noopener">History of changes</a>
+          <button type="button" id="signout">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <p class="tip">Click or tap anything on the page to change it.</p>
+  <div class="work">
+    <iframe id="frame" title="The page, as visitors will see it"></iframe>
+    <aside id="panel" class="panel" aria-label="Change the page">
+      <div class="panel-top">
+        <button type="button" id="back" class="quiet" hidden></button>
+        <h2 id="panel-title"></h2>
+        <button type="button" id="close" class="icon quiet" aria-label="Close the panel" title="Close the panel">&times;</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+  </div>
+</div>
+
+<dialog id="ask" class="ask" aria-labelledby="ask-text">
+  <h2 id="ask-title"></h2>
+  <p id="ask-text"></p>
+  <input id="ask-input" type="url" placeholder="https://..." aria-labelledby="ask-text">
+  <div id="ask-acts" class="dlg-acts"></div>
+</dialog>
+
+<dialog id="review" class="review" aria-labelledby="review-title">
+  <h2 id="review-title"></h2>
+  <p id="review-text"></p>
+  <ul id="review-list"></ul>
+  <div id="review-acts" class="dlg-acts"></div>
+</dialog>
+
+<dialog id="crop" class="crop" aria-labelledby="crop-title">
+  <h2 id="crop-title">Choose the part to show</h2>
+  <p class="crop-hint"></p>
+  <div class="crop-stage"><img alt="The chosen picture"><div class="crop-frame"><span data-corner="nw"></span><span data-corner="ne"></span><span data-corner="sw"></span><span data-corner="se"></span></div></div>
+  <div class="dlg-acts"><button type="button" data-act="whole">Use the whole picture</button><button type="button" class="quiet" data-act="cancel">Cancel</button><button type="button" class="primary" data-act="ok" autofocus>Use this</button></div>
+</dialog>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="../js/site.js"></script>
+<script src="config.js"></script>
+<script src="schema.js"></script>
+<script src="store.js"></script>
+<script src="github.js"></script>
+<script src="local.js"></script>
+<script src="form.js"></script>
+<script src="picture.js"></script>
+<script src="papers.js"></script>
+<script src="review.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
