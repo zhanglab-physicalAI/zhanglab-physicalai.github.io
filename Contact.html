@@ -38,32 +38,8 @@
 
 <main class="wrap">
 
-<section class="block" id="contact">
-  <h1>Contact</h1>
-  <div class="contact">
-    <p class="label">Prof. Xu Zhang</p>
-    <p>Department of Electrical and Computer Engineering<br>
-    Carnegie Mellon University<br>
-    Email: <a class="mail" href="#">xuzh [at] cmu [dot] edu</a><br>
-    Phone: (412) 268-3944<br>
-    Address: REH 231, 5000 Forbes Avenue, Pittsburgh, PA, 15213<br>
-    Lab Address: REH 102/104, 5000 Forbes Avenue, Pittsburgh, PA, 15213</p>
-
-    <p class="label">For administrative questions</p>
-    <p>Administrative Assistant:<br>
-    Claire E. Bauerle<br>
-    Email: <a href="mailto:cbauerle@ece.cmu.edu">cbauerle@ece.cmu.edu</a><br>
-    Office: Porter Hall B10<br>
-    Phone: 412-268-7422</p>
-
-    <p class="label">Directions</p>
-    <p><a href="https://www.cmu.edu/visit/visitor-information" target="_blank" rel="noopener">Carnegie Mellon University Campus Map (Click me!)</a></p>
-
-    <div class="maps">
-      <figure class="wide"><a href="https://www.google.com/maps/place/Carnegie+Mellon+University/@40.4432027,-79.9450386,17z/data=!3m1!4b1!4m5!3m4!1s0x8834f21f58679a9f:0x88716b461fc4daf4!8m2!3d40.4432027!4d-79.9428499" target="_blank" rel="noopener"><img src="img/contact-map-pittsburgh.jpg" alt="Map showing Carnegie Mellon University in Pittsburgh" width="1000" height="1058" loading="lazy"></a></figure>
-      <figure class="wide"><a href="https://www.cmu.edu/visit/visitor-information" target="_blank" rel="noopener"><img src="img/contact-map-campus.jpg" alt="Carnegie Mellon campus map" width="1000" height="849" loading="lazy"></a></figure>
-    </div>
-  </div>
+<section class="block" id="contact" data-page="contact">
+  <noscript><p class="intro">This page needs JavaScript to show its content.</p></noscript>
 </section>
 
 </main>
@@ -73,6 +49,7 @@
     <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
   </div>
 </footer>
+<script src="js/site.js"></script><script src="js/render/contact.js"></script>
 <script>
   // On a phone the menu scrolls sideways: bring the current page's item into view.
   (function () {
@@ -81,16 +58,6 @@
       bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
     }
   })();
-</script>
-<script>
-  // The address is written as "name [at] cmu [dot] edu" so address harvesters cannot read it from the page;
-  // a click turns the text back into the real address and opens the visitor's mail app.
-  document.querySelectorAll('a.mail').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      location.href = 'mailto:' + a.textContent.replace(' [at] ', '@').replace(/ \[dot\] /g, '.');
-    });
-  });
 </script>
 </body>
 </html>

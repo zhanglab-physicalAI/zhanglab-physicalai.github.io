@@ -1,0 +1,46 @@
+{
+  "heading": "Research",
+  "intro": "Advancing computing begins with rethinking its physical foundations. It requires advances in the materials that encode information, the devices that manipulate it, and the architectures that organize its processing. Our research addresses these interconnected challenges by exploring emerging semiconductors, unconventional computing architectures, and the integration of sensing and computation. Through innovations across these layers, we seek to overcome the limitations of conventional computing and unlock fundamentally new computational capabilities.",
+  "areas": [
+    {
+      "title": "Computing Beyond Silicon",
+      "text": "Semiconductors provide the material foundation of modern computing. While silicon has enabled decades of extraordinary technological progress, its intrinsic physical properties impose fundamental constraints on transistor scaling and energy efficiency. We explore emerging semiconductors, novel device architectures, and advanced fabrication technologies to transcend these constraints and extend computing into regimes inaccessible to silicon.",
+      "image": "img/research-beyond-silicon.jpg",
+      "alt": "Light interacting with stacked layers of a two-dimensional semiconductor",
+      "width": 880,
+      "height": 468
+    },
+    {
+      "title": "Computing Beyond von Neumann Architectures",
+      "text": "Conventional von Neumann computing architectures physically separate memory and computation, requiring information to move continuously between them. This separation increasingly constrains computing performance and energy efficiency, particularly in data-intensive artificial intelligence applications. We explore unconventional devices and computing architectures that bring memory and computation together, harnessing intrinsic physical processes in materials and devices to enable more efficient information processing.",
+      "image": "img/research-von-neumann.jpg",
+      "alt": "Close-up of a processor die and its bond wires",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "title": "In-Sensor Computing for Physical AI",
+      "text": "Intelligence in the physical world requires more than computation. It requires the ability to perceive, interpret, and respond to the environment. Conventional sensory systems separate sensing from computation, creating substantial data movement, latency and energy overhead. We explore materials, devices and integrated systems that embed computational capabilities directly into sensory hardware, enabling efficient perception and real-time interaction with the physical world.",
+      "image": "img/research-in-sensor.jpg",
+      "alt": "A human hand and a robotic hand holding tweezers; the robot's magnetic tactile sensor, its sensing-to-grasp loop, the skin's touch receptors, and a soft skin over a graphene Hall sensor and a MoS2 reservoir computing layer",
+      "width": 1948,
+      "height": 1063
+    },
+    {
+      "title": "AI for Semiconductor Discovery",
+      "text": "The development of new semiconductor technologies involves navigating an enormously complex design space spanning materials, device structures, and fabrication processes. We explore AI-driven approaches that integrate physical knowledge, computational modeling, and experimental data to accelerate scientific discovery and engineering innovation. Our goal is to establish a new paradigm for semiconductor research, where artificial intelligence helps discover and engineer the physical foundations of future computing.",
+      "image": "img/research-ai-discovery.jpg",
+      "alt": "An AI agent turns a transistor requirement into a design using a knowledge base, simulates it, has it fabricated in a robotic lab, and feeds the measured data back",
+      "width": 1914,
+      "height": 1080
+    },
+    {
+      "title": "Optical Information Engineering",
+      "text": "Light provides a powerful medium for encoding, transmitting, and processing information. We investigate emerging materials and reconfigurable photonic devices to actively control the generation, propagation, and detection of light, enabling new capabilities in optical sensing, imaging, and information processing.",
+      "image": "img/research-optical.jpg",
+      "alt": "An image sensor chip with a rainbow-coloured pixel array",
+      "width": 447,
+      "height": 335
+    }
+  ]
+}

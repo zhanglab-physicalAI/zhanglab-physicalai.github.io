@@ -38,13 +38,8 @@
 
 <main class="wrap">
 
-<section class="block" id="join">
-  <h1>Join Us</h1>
-  <div>
-    <p class="cta">We are looking for highly motivated PhD students, postdoctoral researchers, master and undergraduate students. Our lab values curiosity, creativity, and a strong desire to push scientific and technological boundaries!</p>
-    <h3 class="sub">How to Contact</h3>
-    <p class="cta">If you are interested in joining us, please email <a class="mail" href="#">xuzh [at] cmu [dot] edu</a> with your CV.</p>
-  </div>
+<section class="block" id="join" data-page="join">
+  <noscript><p class="intro">This page needs JavaScript to show its content.</p></noscript>
 </section>
 
 </main>
@@ -55,6 +50,7 @@
     <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
   </div>
 </footer>
+<script src="js/site.js"></script><script src="js/render/join.js"></script>
 <script>
   // On a phone the menu scrolls sideways: bring the current page's item into view.
   (function () {
@@ -63,16 +59,6 @@
       bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
     }
   })();
-</script>
-<script>
-  // The address is written as "name [at] cmu [dot] edu" so address harvesters cannot read it from the page;
-  // a click turns the text back into the real address and opens the visitor's mail app.
-  document.querySelectorAll('a.mail').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      location.href = 'mailto:' + a.textContent.replace(' [at] ', '@').replace(/ \[dot\] /g, '.');
-    });
-  });
 </script>
 </body>
 </html>

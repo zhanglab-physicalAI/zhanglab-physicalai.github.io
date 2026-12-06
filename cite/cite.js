@@ -1,5 +1,5 @@
 // The Publication page's Cite button: one shared dialog shows the paper's citation in each format stored in
-// citations.js, with Copy and Download, much like the "Cite This" box on IEEE Xplore.
+// data/citations.json, with Copy and Download, much like the "Cite This" box on IEEE Xplore.
 (function () {
   var FORMATS = [
     ['ieee', 'Plain text', 'txt'], ['apa', 'APA', 'txt'], ['harvard', 'Harvard', 'txt'], ['chicago', 'Chicago', 'txt'],
@@ -11,6 +11,8 @@
   var text = box.querySelector('.cite-text');
   var done = box.querySelector('.cite-done');
   var entry = null, doi = '', current = 'ieee';
+  // fetched on the first Cite click rather than with the page: most visitors never cite, and the file is about 90 KB
+  var citations = null;
 
   FORMATS.forEach(function (f) {
     var b = document.createElement('button');
@@ -35,11 +37,15 @@
     var btn = e.target.closest('button.cite');
     if (!btn) return;
     doi = btn.dataset.doi;
-    entry = (window.ZL_CITATIONS || {})[doi] || null;
     box.querySelector('.cite-paper').textContent = btn.closest('li').querySelector('.pt').textContent;
-    show(current);  // a visitor citing several papers usually wants the same format each time
-    // <dialog> arrived in iOS Safari 15.4; older phones get it opened in place instead of as a pop-up
-    if (box.showModal) box.showModal(); else { box.setAttribute('open', ''); box.scrollIntoView(); }
+    citations = citations || fetch(ZL.url('data/citations.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    // a failed fetch is forgotten so the next click tries again; this one shows the "no citation" text
+    citations.then(function (all) { return all[doi]; }, function () { citations = null; }).then(function (found) {
+      entry = found || null;
+      show(current);  // a visitor citing several papers usually wants the same format each time
+      // <dialog> arrived in iOS Safari 15.4; older phones get it opened in place instead of as a pop-up
+      if (box.showModal) box.showModal(); else { box.setAttribute('open', ''); box.scrollIntoView(); }
+    });
   });
 
   tabs.addEventListener('click', function (e) {

@@ -1,0 +1,139 @@
+{
+  "heading": "People",
+  "group_photo": {
+    "image": "img/group.jpg",
+    "alt": "Lab members standing in front of a Carnegie Mellon building",
+    "width": 1400,
+    "height": 934
+  },
+  "pi_label": "Principal Investigator",
+  "pi": {
+    "name": "Xu Zhang",
+    "link": "https://www.ece.cmu.edu/directory/bios/zhang-xu.html",
+    "portrait": {
+      "image": "img/xu-zhang.jpg",
+      "alt": "Xu Zhang",
+      "width": 400,
+      "height": 460
+    },
+    "titles": [
+      "Associate Professor, Electrical and Computer Engineering",
+      "PhD (2017), Electrical Engineering and Computer Science, Massachusetts Institute of Technology"
+    ],
+    "bio": "Prof. Xu Zhang is an Associate Professor of Electrical and Computer Engineering at Carnegie Mellon University. His research explores the physical foundations of future computing, spanning emerging semiconductors, unconventional computing architectures, and intelligent sensory systems. He received his Ph.D. and M.S. in Electrical Engineering from MIT and B.S. in Physics from University of Science and Technology of China (USTC). Before joining CMU, he was an Enrico Fermi Fellow at Argonne National Laboratory and a Postdoctoral Associate at Microsystems Technology Laboratories (MTL) at MIT. His work has been recognized with numerous honors, including the MIT Technology Review Innovators Under 35, National Science Foundation CAREER Award, MIT Global Fellow and MIT Presidential Fellow."
+  },
+  "groups": [
+    {
+      "id": "postdoc",
+      "label": "Postdoctoral Fellow"
+    },
+    {
+      "id": "phd",
+      "label": "PhD Students"
+    },
+    {
+      "id": "master",
+      "label": "Master Students"
+    },
+    {
+      "id": "undergrad",
+      "label": "Undergraduate Students"
+    },
+    {
+      "id": "alumni",
+      "label": "Alumni"
+    }
+  ],
+  "members": [
+    {
+      "name": "Yaqing Shen",
+      "group": "postdoc",
+      "email": "yaqings@andrew.cmu.edu",
+      "photo": "img/yaqing-shen.jpg"
+    },
+    {
+      "name": "Jingyi Zou",
+      "group": "postdoc",
+      "email": "jingyizo@andrew.cmu.edu",
+      "photo": "img/jingyi-zou.jpg"
+    },
+    {
+      "name": "Zheng Liu",
+      "group": "phd",
+      "email": "Zhengl4@andrew.cmu.edu",
+      "photo": "img/zheng-liu.jpg"
+    },
+    {
+      "name": "Muchuan Chen",
+      "group": "phd",
+      "email": "muchuan2@andrew.cmu.edu",
+      "photo": "img/muchuan-chen.jpg"
+    },
+    {
+      "name": "Yibai Zhong",
+      "group": "phd",
+      "email": "yibaiz@andrew.cmu.edu",
+      "photo": "img/yibai-zhong.jpg"
+    },
+    {
+      "name": "Yichuan (Michael) Li",
+      "group": "master",
+      "email": "mli8@andrew.cmu.edu"
+    },
+    {
+      "name": "Nate Sun",
+      "group": "master",
+      "email": "dongruns@andrew.cmu.edu"
+    },
+    {
+      "name": "Jane Zhang",
+      "group": "undergrad",
+      "email": "yuz8@andrew.cmu.edu"
+    },
+    {
+      "name": "Vedant Balani",
+      "group": "undergrad",
+      "email": "vbalani@andrew.cmu.edu"
+    },
+    {
+      "name": "Yuao Wang",
+      "group": "undergrad",
+      "email": "yuaow@andrew.cmu.edu"
+    },
+    {
+      "name": "Bright Zheng",
+      "group": "undergrad",
+      "email": "brightz@andrew.cmu.edu"
+    },
+    {
+      "name": "Sen Lin",
+      "group": "alumni",
+      "destination": "Applied Materials"
+    },
+    {
+      "name": "Tianyi Huang",
+      "group": "alumni",
+      "destination": "Applied Materials"
+    },
+    {
+      "name": "Zeyuan Ma",
+      "group": "alumni",
+      "destination": "Intel"
+    },
+    {
+      "name": "Zhixing Wang",
+      "group": "alumni",
+      "destination": "Apple"
+    },
+    {
+      "name": "Danny Cui",
+      "group": "alumni",
+      "destination": "Nvidia"
+    },
+    {
+      "name": "Rex Kim",
+      "group": "alumni",
+      "destination": "Apple"
+    }
+  ]
+}

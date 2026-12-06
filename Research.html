@@ -38,38 +38,8 @@
 
 <main class="wrap">
 
-<section class="block" id="research">
-  <h1>Research</h1>
-  <div>
-    <p class="intro">Advancing computing begins with rethinking its physical foundations. It requires advances in the materials that encode information, the devices that manipulate it, and the architectures that organize its processing. Our research addresses these interconnected challenges by exploring emerging semiconductors, unconventional computing architectures, and the integration of sensing and computation. Through innovations across these layers, we seek to overcome the limitations of conventional computing and unlock fundamentally new computational capabilities.</p>
-    <div class="areas">
-      <div class="area">
-        <h3>Computing Beyond Silicon</h3>
-        <p>Semiconductors provide the material foundation of modern computing. While silicon has enabled decades of extraordinary technological progress, its intrinsic physical properties impose fundamental constraints on transistor scaling and energy efficiency. We explore emerging semiconductors, novel device architectures, and advanced fabrication technologies to transcend these constraints and extend computing into regimes inaccessible to silicon.</p>
-        <a class="zoom" href="img/research-beyond-silicon.jpg"><img src="img/research-beyond-silicon.jpg" alt="Light interacting with stacked layers of a two-dimensional semiconductor" width="880" height="468" loading="lazy"></a>
-      </div>
-      <div class="area">
-        <h3>Computing Beyond von Neumann Architectures</h3>
-        <p>Conventional von Neumann computing architectures physically separate memory and computation, requiring information to move continuously between them. This separation increasingly constrains computing performance and energy efficiency, particularly in data-intensive artificial intelligence applications. We explore unconventional devices and computing architectures that bring memory and computation together, harnessing intrinsic physical processes in materials and devices to enable more efficient information processing.</p>
-        <a class="zoom" href="img/research-von-neumann.jpg"><img src="img/research-von-neumann.jpg" alt="Close-up of a processor die and its bond wires" width="1400" height="933" loading="lazy"></a>
-      </div>
-      <div class="area">
-        <h3>In-Sensor Computing for Physical AI</h3>
-        <p>Intelligence in the physical world requires more than computation. It requires the ability to perceive, interpret, and respond to the environment. Conventional sensory systems separate sensing from computation, creating substantial data movement, latency and energy overhead. We explore materials, devices and integrated systems that embed computational capabilities directly into sensory hardware, enabling efficient perception and real-time interaction with the physical world.</p>
-        <a class="zoom" href="img/research-in-sensor.jpg"><img src="img/research-in-sensor.jpg" alt="A human hand and a robotic hand holding tweezers; the robot's magnetic tactile sensor, its sensing-to-grasp loop, the skin's touch receptors, and a soft skin over a graphene Hall sensor and a MoS2 reservoir computing layer" width="1948" height="1063" loading="lazy"></a>
-      </div>
-      <div class="area">
-        <h3>AI for Semiconductor Discovery</h3>
-        <p>The development of new semiconductor technologies involves navigating an enormously complex design space spanning materials, device structures, and fabrication processes. We explore AI-driven approaches that integrate physical knowledge, computational modeling, and experimental data to accelerate scientific discovery and engineering innovation. Our goal is to establish a new paradigm for semiconductor research, where artificial intelligence helps discover and engineer the physical foundations of future computing.</p>
-        <a class="zoom" href="img/research-ai-discovery.jpg"><img src="img/research-ai-discovery.jpg" alt="An AI agent turns a transistor requirement into a design using a knowledge base, simulates it, has it fabricated in a robotic lab, and feeds the measured data back" width="1914" height="1080" loading="lazy"></a>
-      </div>
-      <div class="area">
-        <h3>Optical Information Engineering</h3>
-        <p>Light provides a powerful medium for encoding, transmitting, and processing information. We investigate emerging materials and reconfigurable photonic devices to actively control the generation, propagation, and detection of light, enabling new capabilities in optical sensing, imaging, and information processing.</p>
-        <a class="zoom" href="img/research-optical.jpg"><img src="img/research-optical.jpg" alt="An image sensor chip with a rainbow-coloured pixel array" width="447" height="335" loading="lazy"></a>
-      </div>
-    </div>
-  </div>
+<section class="block" id="research" data-page="research">
+  <noscript><p class="intro">This page needs JavaScript to show its content.</p></noscript>
 </section>
 
 <dialog id="zoom" class="zoombox" aria-label="Enlarged picture"><button type="button" class="zoom-x" aria-label="Close">&times;</button></dialog>
@@ -82,6 +52,8 @@
     <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
   </div>
 </footer>
+<script src="js/site.js"></script>
+<script src="js/render/research.js"></script>
 <script>
   // On a phone the menu scrolls sideways: bring the current page's item into view.
   (function () {
@@ -96,15 +68,16 @@
   (function () {
     var box = document.getElementById('zoom'), big = box.appendChild(document.createElement('img'));
     if (!box.showModal) return;
-    document.querySelectorAll('a.zoom').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        // Cmd-, Ctrl-, Shift- or Option-click still does what the browser does with a link (new tab, window, download)
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        big.src = a.href;
-        big.alt = a.querySelector('img').alt;
-        box.showModal();
-      });
+    // the pictures are drawn after the page loads, so one listener on the document serves them all
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a.zoom');
+      // Cmd-, Ctrl-, Shift- or Option-click still does what the browser does with a link (new tab, window, download);
+      // in the site editor a click picks the picture to change instead
+      if (!a || ZL.editing || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      big.src = a.href;
+      big.alt = a.querySelector('img').alt;
+      box.showModal();
     });
     // a click anywhere, on the picture, the backdrop or the close button, closes it
     box.addEventListener('click', function () { box.close(); });

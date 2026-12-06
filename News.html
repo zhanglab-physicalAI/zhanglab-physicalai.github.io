@@ -38,13 +38,8 @@
 
 <main class="wrap">
 
-<section class="block" id="news">
-  <h1>Lab News</h1>
-  <div>
-    <p class="intro">News from the lab will be posted here.</p>
-    <!-- Add news newest first inside <ol class="news">...</ol> in place of the line above, one item each:
-         <li><time datetime="2026-12-01">Dec 1, 2026</time><p>What happened.</p></li> -->
-  </div>
+<section class="block" id="news" data-page="news">
+  <noscript><p class="intro">This page needs JavaScript to show its content.</p></noscript>
 </section>
 
 </main>
@@ -54,6 +49,8 @@
     <span>Zhang Lab · Electrical and Computer Engineering · Carnegie Mellon University</span>
   </div>
 </footer>
+<script src="js/site.js"></script>
+<script src="js/render/news.js"></script>
 <script>
   // On a phone the menu scrolls sideways: bring the current page's item into view.
   (function () {

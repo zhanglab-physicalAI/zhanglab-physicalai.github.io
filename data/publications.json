@@ -1,0 +1,477 @@
+{
+  "heading": "Publication",
+  "updated_note": "Updated November 30, 2026.",
+  "bold_names": [
+    "Xu Zhang"
+  ],
+  "papers": [
+    {
+      "title": "Wafer-scale 2D MoS₂ transistors with sub-5 nm channel length and subthreshold performance beyond the silicon limit",
+      "authors": "S. Lin, Tianyi Huang, Ning Yang, Xudong Zheng, Hanbo Yang, Hyeong Seok Yun, Griffin Turner, Yibai Zhong, J. Zou, Kenan Zhang, Jiangbin Wu, Jesús Grajal, Yuxuan Cosmi Lin, Kelvin Y. Xie, H. Wang, Jing Kong, Jing Hua Guo, Sheng Shen, Xu Zhang",
+      "venue": "Nature Communications",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-77186-9",
+      "pdf": "https://www.nature.com/articles/s41467-026-77186-9.pdf",
+      "figure": {
+        "image": "pubPIC/10.1038_s41467-026-77186-9.png",
+        "alt": "",
+        "width": 1000,
+        "height": 316,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC-ND 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "openalex_id": "W7213922082"
+    },
+    {
+      "title": "Electrochromic hyperspectral embedding for ultracompact intelligent vision",
+      "authors": "Ran Li, Chaoyi He, Yi Huang, Enzi Zhai, Vinod Kumar Sangwan, Jingyi Zou, Kevin St. Luce, Jianzhou Cui, Rex Kim, Roland Liu, Zhixing Wang, Xi Ling, Helen Xie, Xu Zhang, Mark C. Hersam, Qiangfei Xia, Linda Katehi, Yuxuan Cosmi Lin",
+      "venue": "Nature Sensors",
+      "year": 2026,
+      "doi": "10.1038/s44460-026-00065-9",
+      "pdf": "https://www.nature.com/articles/s44460-026-00065-9.pdf",
+      "openalex_id": "W7160331409"
+    },
+    {
+      "title": "Transfer, integration, and inverse design of metasurfaces in suspended membranes",
+      "authors": "Nanzhong Deng, Yue Xiao, Srilok Srinivasan, Subramanian K. R. S. Sankaranarayanan, Xu Zhang, David A. Czaplewski, Daniel López, Haogang Cai",
+      "venue": "Moore and More",
+      "year": 2026,
+      "doi": "10.1007/s44275-026-00041-y",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/s44275-026-00041-y.pdf",
+      "figure": {
+        "image": "pubPIC/10.1007_s44275-026-00041-y.png",
+        "alt": "",
+        "width": 1000,
+        "height": 581,
+        "caption": "Fig. 1",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W7129083869"
+    },
+    {
+      "title": "Tunable pixelated graphene based thermal infrared emitter array and its electrothermal characterization",
+      "authors": "Yibai Zhong, Xiu Liu, Zexiao Wang, Jingyi Zou, Tianyi Huang, Sen Lin, Xiao Luo, Zhuo Li, Rui Cheng, Xu Zhang, Sheng Shen",
+      "venue": "Journal of Quantitative Spectroscopy and Radiative Transfer",
+      "year": 2026,
+      "doi": "10.1016/j.jqsrt.2026.109817",
+      "pdf": "https://www.sciencedirect.com/science/article/pii/S0022407326000117/pdfft",
+      "figure": {
+        "image": "pubPIC/10.1016_j.jqsrt.2026.109817.jpg",
+        "alt": "",
+        "width": 1000,
+        "height": 435,
+        "caption": "Fig. 1",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W7119528907"
+    },
+    {
+      "title": "Reconfigurable Integrated High-Speed Thermal Metamaterial Pixel Arrays",
+      "authors": "Yibai Zhong, Xiu Liu, Zexiao Wang, Tianyi Huang, Jingyi Zou, Sen Lin, Xiao Luo, Zhuo Li, Rui Cheng, Xu Zhang, Sheng Shen",
+      "venue": "Nano Letters",
+      "year": 2025,
+      "doi": "10.1021/acs.nanolett.5c03156",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acs.nanolett.5c03156",
+      "figure": {
+        "image": "pubPIC/10.1021_acs.nanolett.5c03156.jpg",
+        "alt": "",
+        "width": 666,
+        "height": 360,
+        "caption": "Graphical abstract",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W4413048338"
+    },
+    {
+      "title": "Electrically programmable pixelated coherent mid-infrared thermal emission",
+      "authors": "Xiu Liu, Yibai Zhong, Zexiao Wang, Tianyi Huang, Sen Lin, Jingyi Zou, Haozhe Wang, Zhien Wang, Zhuo Li, Xiao Luo, Rui Cheng, Jiayu Li, Hyeong Seok Yun, Han Wang, Jing Kong, Xu Zhang, Sheng Shen",
+      "venue": "Nature Communications",
+      "year": 2025,
+      "doi": "10.1038/s41467-025-56811-z",
+      "pdf": "https://www.nature.com/articles/s41467-025-56811-z.pdf",
+      "figure": {
+        "image": "pubPIC/10.1038_s41467-025-56811-z.png",
+        "alt": "",
+        "width": 678,
+        "height": 685,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC-ND 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "openalex_id": "W4407594449"
+    },
+    {
+      "title": "Physical Vapor Deposition of High-Mobility P-Type Tellurium and Its Applications for Gate-Tunable van der Waals PN Photodiodes",
+      "authors": "Tianyi Huang, Sen Lin, Jingyi Zou, Zexiao Wang, Yibai Zhong, Jingwei Li, Ruixuan Wang, Zhixing Wang, Kevin St. Luce, Rex Kim, Jianzhou Cui, Han Wang, Qing Li, Min Xu, Sheng Shen, Xu Zhang",
+      "venue": "ACS Applied Materials & Interfaces",
+      "year": 2025,
+      "doi": "10.1021/acsami.4c14865",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acsami.4c14865",
+      "figure": {
+        "image": "pubPIC/10.1021_acsami.4c14865.jpg",
+        "alt": "",
+        "width": 646,
+        "height": 241,
+        "caption": "Graphical abstract",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W4405624462"
+    },
+    {
+      "title": "Scalable Synthesis of High‐Quality Ultrathin Ferroelectric Magnesium Molybdenum Oxide",
+      "authors": "Xingxing Zhang, Mo Cheng, Jiuxiang Dai, Qianqian Yang, Ye Zhang, Baojuan Dong, Xinwei Tao, Jingyi Zou, Zhitong Jin, Feng Liu, Zhenghan Wu, Xianyu Hu, Zemin Zheng, Zhiwen Shi, Shengwei Jiang, Linxing Zhang, Teng Kuei Yang, Xu Zhang, Lin Zhou",
+      "venue": "Advanced Materials",
+      "year": 2024,
+      "doi": "10.1002/adma.202308550",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202308550",
+      "openalex_id": "W4392747165"
+    },
+    {
+      "title": "Brochosome-inspired binary metastructures for pixel-by-pixel thermal signature control",
+      "authors": "Zhuo Li, Lin Wang, Xiu Liu, Jiayu Li, Hyeong Seok Yun, Zexiao Wang, Xu Zhang, Tak‐Sing Wong, Sheng Shen",
+      "venue": "Science Advances",
+      "year": 2024,
+      "doi": "10.1126/sciadv.adl4027",
+      "pdf": "https://www.science.org/doi/pdf/10.1126/sciadv.adl4027",
+      "figure": {
+        "image": "pubPIC/10.1126_sciadv.adl4027.jpg",
+        "alt": "",
+        "width": 697,
+        "height": 815,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "openalex_id": "W4392388666"
+    },
+    {
+      "title": "Power efficient MoS2 synaptic devices based on Maxwell–Wagner interfacial charging in binary oxides",
+      "authors": "Jingyi Zou, Sen Lin, Tianyi Huang, Hefei Liu, Yushuang Liu, Yibai Zhong, Yuxuan Cosmi Lin, Han Wang, Sheng Shen, Min Xu, Xu Zhang",
+      "venue": "2D Materials",
+      "year": 2024,
+      "doi": "10.1088/2053-1583/ad015f",
+      "pdf": "https://iopscience.iop.org/article/10.1088/2053-1583/ad015f/pdf",
+      "figure": {
+        "image": "pubPIC/10.1088_2053-1583_ad015f.jpg",
+        "alt": "",
+        "width": 1000,
+        "height": 400,
+        "caption": "Fig. 1",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W4387445585"
+    },
+    {
+      "title": "Artificial Neuronal Devices Based on Emerging Materials: Neuronal Dynamics and Applications",
+      "authors": "Hefei Liu, Yuan Qin, Hung‐Yu Chen, Jiangbin Wu, Jiahui Ma, Zhonghao Du, Nan Wang, Jingyi Zou, Sen Lin, Xu Zhang, Yuhao Zhang, Han Wang",
+      "venue": "Advanced Materials",
+      "year": 2023,
+      "doi": "10.1002/adma.202205047",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202205047",
+      "figure": {
+        "image": "pubPIC/10.1002_adma.202205047.jpg",
+        "alt": "",
+        "width": 1000,
+        "height": 606,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC-ND 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "openalex_id": "W4313656749"
+    },
+    {
+      "title": "3D Graphene-Nanowire “Sandwich” Thermal Interface with Ultralow Resistance and Stiffness",
+      "authors": "Lin Jing, Rui Cheng, Raghav Garg, Wei Gong, In‐Kyu Lee, Aaron Schmit, Tzahi Cohen‐Karni, Xu Zhang, Sheng Shen",
+      "venue": "ACS Nano",
+      "year": 2023,
+      "doi": "10.1021/acsnano.2c10525",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acsnano.2c10525",
+      "figure": {
+        "image": "pubPIC/10.1021_acsnano.2c10525.jpg",
+        "alt": "",
+        "width": 666,
+        "height": 258,
+        "caption": "Graphical abstract",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W4316926693"
+    },
+    {
+      "title": "A universal metasurface transfer technique for heterogeneous integration",
+      "authors": "Xu Zhang, Haogang Cai, Soroosh Daqiqeh Rezaei, Daniel Rosenmann, Daniel López",
+      "venue": "Nanophotonics",
+      "year": 2023,
+      "doi": "10.1515/nanoph-2022-0627",
+      "pdf": "https://onlinelibrary.wiley.com/doi/pdf/10.1515/nanoph-2022-0627",
+      "figure": {
+        "image": "pubPIC/10.1515_nanoph-2022-0627.jpg",
+        "alt": "",
+        "width": 1000,
+        "height": 425,
+        "caption": "Fig. 1",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W4315649337"
+    },
+    {
+      "title": "Circuit‐Level Memory Technologies and Applications based on 2D Materials",
+      "authors": "Jiahui Ma, Hefei Liu, Ning Yang, Jingyi Zou, Sen Lin, Yuhao Zhang, Xu Zhang, Jing Hua Guo, Han Wang",
+      "venue": "Advanced Materials",
+      "year": 2022,
+      "doi": "10.1002/adma.202202371",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202202371",
+      "openalex_id": "W4281398278"
+    },
+    {
+      "title": "Controlled growth of two-dimensional InAs single crystals via van der Waals epitaxy",
+      "authors": "Jiuxiang Dai, Teng Kuei Yang, Zhitong Jin, Yunlei Zhong, Xianyu Hu, Jingyi Zou, Weigao Xu, Tao Li, Yuxuan Cosmi Lin, Xu Zhang, Lin Zhou",
+      "venue": "Nano Research",
+      "year": 2022,
+      "doi": "10.1007/s12274-022-4543-8",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/s12274-022-4543-8.pdf",
+      "openalex_id": "W4281836681"
+    },
+    {
+      "title": "Scalable and Versatile Transfer of Sensitive Two-dimensional Materials",
+      "authors": "Lijing Zhu, Teng Kuei Yang, Yunlei Zhong, Zhitong Jin, Xingxing Zhang, Cheng Liang Hu, Ziqiang Wang, Zhenghan Wu, Zhidong Zhang, Zhiwen Shi, Jing Kong, Xu Zhang, Lin Zhou",
+      "venue": "Nano Letters",
+      "year": 2022,
+      "doi": "10.1021/acs.nanolett.1c04805",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acs.nanolett.1c04805",
+      "openalex_id": "W4221008490"
+    },
+    {
+      "title": "Liquid-vapor Growth of Atomically Thin Metal Tellurides with Controllable Polymorphism",
+      "authors": "Lin Zhou, Xingxing Zhang, Xu Zhang, Yimo Han, Pin‐Chun Shen, Yuxuan Cosmi Lin, Qingqing Ji, Ya‐Qing Bie, Jiaojian Shi, Ahmad Zubair, Xiaochuan Dai, Nan Yao, Tomás Palacios, Jing Kong",
+      "venue": "Research Square",
+      "year": 2021,
+      "doi": "10.21203/rs.3.rs-225513/v1",
+      "pdf": "https://www.researchsquare.com/article/rs-225513/v1.pdf",
+      "figure": {
+        "image": "pubPIC/10.21203_rs.3.rs-225513_v1.jpg",
+        "alt": "",
+        "width": 1000,
+        "height": 1064,
+        "caption": "Fig. 1",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "openalex_id": "W3130594815"
+    },
+    {
+      "title": "Kirigami Engineering—Nanoscale Structures Exhibiting a Range of Controllable 3D Configurations",
+      "authors": "Xu Zhang, Lior Medina, Haogang Cai, Vladimir Aksyuk, Horacio Dante Espinosa, Daniel López",
+      "venue": "Advanced Materials",
+      "year": 2021,
+      "doi": "10.1002/adma.202005275",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202005275",
+      "openalex_id": "W3114869828"
+    },
+    {
+      "title": "Opportunities and Challenges of Ambient Radio-Frequency Energy Harvesting",
+      "authors": "Xu Zhang, Jesús Grajal, Marisa López‐Vallejo, Elaine D. McVay, Tomás Palacios",
+      "venue": "Joule",
+      "year": 2020,
+      "doi": "10.1016/j.joule.2020.05.006",
+      "pdf": "https://www.cell.com/joule/pdf/S2542-4351(20)30189-6.pdf",
+      "openalex_id": "W3034089051"
+    },
+    {
+      "title": "Two-dimensional MoS2-enabled flexible rectenna for wireless energy harvesting in the Wi-Fi band (Conference Presentation)",
+      "authors": "Xu Zhang, Jesús Grajal, José‐Luis Vázquez‐Roy, Ujwal Radhakrishna, Xiaoxue Wang, Winston Chern, Lin Zhou, Yuhao Zhang, Han Wang, Madan Dubey, Jing Kong, M. S. Dresselhaus, Tomás Palacios",
+      "venue": "Nanoengineering: Fabrication, Properties, Optics, Thin Films, and Devices",
+      "year": 2019,
+      "doi": "10.1117/12.2530059",
+      "openalex_id": "W2972781850"
+    },
+    {
+      "title": "Asymmetric hot-carrier thermalization and broadband photoresponse in graphene-2D semiconductor lateral heterojunctions",
+      "authors": "Yuxuan Cosmi Lin, Qiong Ma, Pin‐Chun Shen, Batyr Ilyas, Ya‐Qing Bie, Albert D. Liao, Emre Ergeçen, Bingnan Han, Nannan Mao, Xu Zhang, Xiang Ji, Yuhao Zhang, Jihao Yin, Shengxi Huang, M. S. Dresselhaus, Nuh Gedik, Pablo Jarillo‐Herrero, Xi Ling, Jing Kong, Tomás Palacios",
+      "venue": "Science Advances",
+      "year": 2019,
+      "doi": "10.1126/sciadv.aav1493",
+      "pdf": "https://www.science.org/doi/pdf/10.1126/sciadv.aav1493",
+      "figure": {
+        "image": "pubPIC/10.1126_sciadv.aav1493.jpg",
+        "alt": "",
+        "width": 440,
+        "height": 235,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "openalex_id": "W2949538676"
+    },
+    {
+      "title": "Two-dimensional MoS2-enabled flexible rectenna for Wi-Fi-band wireless energy harvesting",
+      "authors": "Xu Zhang, Jesús Grajal, José‐Luis Vázquez‐Roy, Ujwal Radhakrishna, Xiaoxue Wang, Winston Chern, Lin Zhou, Yuxuan Cosmi Lin, Pin‐Chun Shen, Xiang Ji, Xi Ling, Ahmad Zubair, Yuhao Zhang, Han Wang, Madan Dubey, Jing Kong, M. S. Dresselhaus, Tomás Palacios",
+      "venue": "Nature",
+      "year": 2019,
+      "doi": "10.1038/s41586-019-0892-1",
+      "pdf": "https://www.nature.com/articles/s41586-019-0892-1.pdf",
+      "openalex_id": "W2912895064"
+    },
+    {
+      "title": "High electrical conductivity and carrier mobility in oCVD PEDOT thin films by engineered crystallization and acid treatment",
+      "authors": "Xiaoxue Wang, Xu Zhang, Lei Sun, Dongwook Lee, Sunghwan Lee, Minghui Wang, Junjie Zhao, Yang Shao‐Horn, Mircea Dincă, Tomás Palacios, Karen K. Gleason",
+      "venue": "Science Advances",
+      "year": 2018,
+      "doi": "10.1126/sciadv.aat5780",
+      "pdf": "https://www.science.org/doi/pdf/10.1126/sciadv.aat5780",
+      "figure": {
+        "image": "pubPIC/10.1126_sciadv.aat5780.jpg",
+        "alt": "",
+        "width": 376,
+        "height": 440,
+        "caption": "Fig. 1",
+        "license": "CC BY-NC 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "openalex_id": "W2889868843"
+    },
+    {
+      "title": "MoS2 Phase-junction-based Schottky Diodes for RF Electronics",
+      "authors": "Xu Zhang, Jesús Grajal, Xiaoxue Wang, Ujwal Radhakrishna, Yuhao Zhang, Jing Kong, M. S. Dresselhaus, Tomás Palacios",
+      "venue": "IEEE MTT-S International Microwave Symposium digest",
+      "year": 2018,
+      "doi": "10.1109/mwsym.2018.8439407",
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8439407",
+      "openalex_id": "W2887834888"
+    },
+    {
+      "title": "Vertical GaN Junction Barrier Schottky Rectifiers by Selective Ion Implantation",
+      "authors": "Yuhao Zhang, Zhihong Liu, Marko Jak Tadjer, Min Sun, Daniel Piedra, Christopher Hatem, Travis J. Anderson, Lunet E. Luna, Anindya Nath, Andrew D. Koehler, Hironori Okumura, Jie Hu, Xu Zhang, Xiang Gao, Boris N. Feigelson, Karl D. Hobart, Tomás Palacios",
+      "venue": "IEEE Electron Device Letters",
+      "year": 2017,
+      "doi": "10.1109/led.2017.2720689",
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=7959570",
+      "openalex_id": "W2733845047"
+    },
+    {
+      "title": "Role of Molecular Sieves in the CVD Synthesis of Large-Area 2D MoTe2",
+      "authors": "Lin Zhou, Kai Xu, Ahmad Zubair, Xu Zhang, Fangping Ouyang, Tomás Palacios, M. S. Dresselhaus, Yongfeng Li, Jing Kong",
+      "venue": "Advanced Functional Materials",
+      "year": 2017,
+      "doi": "10.1002/adfm.201603491",
+      "pdf": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/adfm.201603491",
+      "openalex_id": "W2560037849"
+    },
+    {
+      "title": "Synthesis of High‐Quality Large‐Area Homogenous 1T′ MoTe2 from Chemical Vapor Deposition",
+      "authors": "Lin Zhou, Ahmad Zubair, Ziqiang Wang, Xu Zhang, Fangping Ouyang, Kai Xu, Wenjing Fang, Keiji Ueno, Ju Li, Tomás Palacios, Jing Kong, M. S. Dresselhaus",
+      "venue": "Advanced Materials",
+      "year": 2016,
+      "doi": "10.1002/adma.201602687",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.201602687",
+      "openalex_id": "W2518803056"
+    },
+    {
+      "title": "Cartilage-inspired superelastic ultradurable graphene aerogels prepared by the selective gluing of intersheet joints",
+      "authors": "Jin‐Yong Hong, Sol Yun, Jeong Jae Wie, Xu Zhang, M. S. Dresselhaus, Jing Kong, Ho Seok Park",
+      "venue": "Nanoscale",
+      "year": 2016,
+      "doi": "10.1039/c6nr01986b",
+      "pdf": "https://pubs.rsc.org/en/content/articlepdf/2016/nr/c6nr01986b",
+      "openalex_id": "W2397308134"
+    },
+    {
+      "title": "Parallel Stitching of 2D Materials",
+      "authors": "Xi Ling, Yuxuan Cosmi Lin, Qiong Ma, Ziqiang Wang, Yi Song, Lili Yu, Shengxi Huang, Wenjing Fang, Xu Zhang, Allen Long Hsu, Ya‐Qing Bie, Yi‐Hsien Lee, Yimei Zhu, Lijun Wu, Ju Li, Pablo Jarillo‐Herrero, M. S. Dresselhaus, Tomás Palacios, Jing Kong",
+      "venue": "Advanced Materials",
+      "year": 2016,
+      "doi": "10.1002/adma.201505070",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.201505070",
+      "openalex_id": "W2208811766"
+    },
+    {
+      "title": "High-Performance WSe2 Complementary Metal Oxide Semiconductor Technology and Integrated Circuits",
+      "authors": "Lili Yu, Ahmad Zubair, Elton J. G. Santos, Xu Zhang, Yuxuan Cosmi Lin, Yuhao Zhang, Tomás Palacios",
+      "venue": "Nano Letters",
+      "year": 2015,
+      "doi": "10.1021/acs.nanolett.5b00668",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acs.nanolett.5b00668",
+      "openalex_id": "W2413709876"
+    },
+    {
+      "title": "X‐Ray Spectroscopic Investigation of Chlorinated Graphene: Surface Structure and Electronic Effects",
+      "authors": "Xu Zhang, Theanne N. Schiros, Dennis L. Nordlund, Yong Cheol Shin, Jing Kong, M. S. Dresselhaus, Tomás Palacios",
+      "venue": "Advanced Functional Materials",
+      "year": 2015,
+      "doi": "10.1002/adfm.201500541",
+      "pdf": "https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adfm.201500541",
+      "openalex_id": "W2150869274"
+    },
+    {
+      "title": "Role of Interfacial Oxide in High-Efficiency Graphene–Silicon Schottky Barrier Solar Cells",
+      "authors": "Yi Song, Xinming Li, Charles Mackin, Xu Zhang, Wenjing Fang, Tomás Palacios, Hongwei Zhu, Jing Kong",
+      "venue": "Nano Letters",
+      "year": 2015,
+      "doi": "10.1021/nl505011f",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/nl505011f",
+      "openalex_id": "W2324145926"
+    },
+    {
+      "title": "Raman Enhancement Effect on Two-Dimensional Layered Materials: Graphene, h-BN and MoS2",
+      "authors": "Xi Ling, Wenjing Fang, Yi‐Hsien Lee, Paulo T. Araújo, Xu Zhang, Joaquin F. Rodriguez-Nieva, Yuxuan Cosmi Lin, Jin Zhang, Jing Kong, M. S. Dresselhaus",
+      "venue": "Nano Letters",
+      "year": 2014,
+      "doi": "10.1021/nl404610c",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/nl404610c",
+      "openalex_id": "W2328773112"
+    },
+    {
+      "title": "GaN-on-Si Vertical Schottky and p-n Diodes",
+      "authors": "Yuhao Zhang, Min Sun, Daniel Piedra, M. Azize, Xu Zhang, Tatsuya Fujishima, Tomás Palacios",
+      "venue": "IEEE Electron Device Letters",
+      "year": 2014,
+      "doi": "10.1109/led.2014.2314637",
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6786327",
+      "openalex_id": "W1875959771"
+    },
+    {
+      "title": "Impact of Chlorine Functionalization on High-Mobility Chemical Vapor Deposition Grown Graphene",
+      "authors": "Xu Zhang, Allen Long Hsu, Han Wang, Yi Song, Jing Kong, M. S. Dresselhaus, Tomás Palacios",
+      "venue": "ACS Nano",
+      "year": 2013,
+      "doi": "10.1021/nn4026756",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/nn4026756",
+      "openalex_id": "W2095885019"
+    },
+    {
+      "title": "Two-dimensional materials for ubiquitous electronics",
+      "authors": "Han Wang, Lili Yu, Xu Zhang, Benjamin Mailly, Charles Mackin, Jing Kong, Tomás Palacios",
+      "venue": "IEEE MTT-S International Microwave Symposium digest",
+      "year": 2013,
+      "doi": "10.1109/mwsym.2013.6697802",
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6697802",
+      "openalex_id": "W2120062795"
+    },
+    {
+      "title": "Large-Area 2-D Electronics: Materials, Technology, and Devices",
+      "authors": "Allen Long Hsu, Han Wang, Yong Cheol Shin, Benjamin Mailly, Xu Zhang, Lili Yu, Yumeng Shi, Yi Hsien Lee, Madan Dubey, Ki Kang Kim, Jing Kong, Tomás Palacios",
+      "venue": "Proceedings of the IEEE",
+      "year": 2013,
+      "doi": "10.1109/jproc.2013.2251311",
+      "pdf": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6516556",
+      "openalex_id": "W2117767452"
+    },
+    {
+      "title": "Characterization of Bundled and Individual Triple-Walled Carbon Nanotubes by Resonant Raman Spectroscopy",
+      "authors": "Thomas Ch. Hirschmann, Paulo T. Araújo, Hiroyuki Muramatsu, Xu Zhang, Kornelius Nielsch, Yoong Ahm Kim, M. S. Dresselhaus",
+      "venue": "ACS Nano",
+      "year": 2013,
+      "doi": "10.1021/nn3055708",
+      "pdf": "https://pubs.acs.org/doi/pdf/10.1021/nn3055708",
+      "openalex_id": "W1991670988"
+    }
+  ],
+  "see_also": "Also on <a href=\"https://scholar.google.com/citations?user=y881pqMAAAAJ&amp;hl=en&amp;view_op=list_works&amp;sortby=pubdate\" target=\"_blank\" rel=\"noopener\">Google Scholar</a>."
+}

@@ -1,0 +1,43 @@
+{
+  "heading": "Contact",
+  "pi": {
+    "name": "Prof. Xu Zhang",
+    "affiliation": [
+      "Department of Electrical and Computer Engineering",
+      "Carnegie Mellon University"
+    ],
+    "email": "xuzh [at] cmu [dot] edu",
+    "phone": "(412) 268-3944",
+    "address": "REH 231, 5000 Forbes Avenue, Pittsburgh, PA, 15213",
+    "lab_address": "REH 102/104, 5000 Forbes Avenue, Pittsburgh, PA, 15213"
+  },
+  "admin": {
+    "heading": "For administrative questions",
+    "role": "Administrative Assistant",
+    "name": "Claire E. Bauerle",
+    "email": "cbauerle@ece.cmu.edu",
+    "office": "Porter Hall B10",
+    "phone": "412-268-7422"
+  },
+  "directions": {
+    "heading": "Directions",
+    "link_text": "Carnegie Mellon University Campus Map (Click me!)",
+    "link": "https://www.cmu.edu/visit/visitor-information"
+  },
+  "maps": [
+    {
+      "image": "img/contact-map-pittsburgh.jpg",
+      "alt": "Map showing Carnegie Mellon University in Pittsburgh",
+      "width": 1000,
+      "height": 1058,
+      "link": "https://www.google.com/maps/place/Carnegie+Mellon+University/@40.4432027,-79.9450386,17z/data=!3m1!4b1!4m5!3m4!1s0x8834f21f58679a9f:0x88716b461fc4daf4!8m2!3d40.4432027!4d-79.9428499"
+    },
+    {
+      "image": "img/contact-map-campus.jpg",
+      "alt": "Carnegie Mellon campus map",
+      "width": 1000,
+      "height": 849,
+      "link": "https://www.cmu.edu/visit/visitor-information"
+    }
+  ]
+}
