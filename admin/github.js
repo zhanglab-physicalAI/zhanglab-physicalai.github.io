@@ -1,71 +1,90 @@
-// GitHub mode: signs in through the lab's GitHub App and the sign-in helper (admin/sign-in-worker.js), reads the data
-// files from GitHub itself rather than the published site (which lags behind by up to ten minutes), and publishes
-// all changes as one commit. How the pieces fit together: admin/README.md.
+// GitHub mode: signs in with the editor's username and password (key.js), reads the data files from GitHub itself rather
+// than the published site (which lags behind by up to ten minutes), and publishes all changes as one commit. How the
+// pieces fit together: admin/README.md.
 (function () {
   var ZA = window.ZA, C = ZA.config;
   var API = 'https://api.github.com', REPO = API + '/repos/' + C.owner + '/' + C.repo;
-  var KEY = 'zl-admin-github';   // the sign-in, in this browser's localStorage
-  var START = 'zl-admin-signin'; // what a sign-in in progress must find again when GitHub sends the browser back
-  var renewing = null, paths = null;
+  var me = null;     // who is signed in: { name, app, key }
+  var pass = null;   // the promise of GitHub's token for this hour: { token, expires_at }
+  var paths = null;
 
-  function here() { return location.origin + location.pathname; }
-
-  function b64url(bytes) {
-    return btoa(String.fromCharCode.apply(null, new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
-  function signedOut(message) {
-    localStorage.removeItem(KEY);
-    return Object.assign(new Error(message), { signedOut: true });
-  }
-
-  // GitHub's answer comes back through the helper; tokens last 8 hours and are renewed with the refresh token (6 months)
-  async function helper(path, body) {
-    var r = await fetch(C.helper.replace(/\/$/, '') + path, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  // The sign-in stays in this browser until "Sign out". IndexedDB is the one place that can keep a key without this
+  // page, or any other, being able to read it.
+  function shelf(act) {
+    return new Promise(function (resolve, reject) {
+      var open = indexedDB.open('zl-admin');
+      open.onupgradeneeded = function () { open.result.createObjectStore('sign-in'); };
+      open.onerror = function () { reject(open.error); };
+      open.onsuccess = function () {
+        // some browsers will not keep a key in private windows, and say so by throwing here
+        try { var t = open.result.transaction('sign-in', 'readwrite'), r = act(t.objectStore('sign-in')); } catch (e) {
+          open.result.close();
+          return reject(e);
+        }
+        t.oncomplete = function () { open.result.close(); resolve(r.result); };
+        t.onabort = function () { open.result.close(); reject(t.error); };
+      };
     });
-    var t = await r.json().catch(function () { return {}; });
-    if (!r.ok || !t.access_token) throw new Error(t.error_description || t.error || 'the sign-in helper answered ' + r.status);
-    localStorage.setItem(KEY, JSON.stringify({
-      access: t.access_token, refresh: t.refresh_token, expires: t.expires_in ? Date.now() + t.expires_in * 1000 : 0
-    }));
   }
 
-  async function token(force) {
-    var t = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (!t) throw signedOut('Please sign in.');
-    // renewed five minutes early so a publish never starts on a token about to run out; a refresh token works once,
-    // so calls that need a new token at the same moment share one renewal
-    if (force || (t.expires && Date.now() > t.expires - 5 * 60 * 1000)) {
-      renewing = renewing || helper('/refresh', { refresh_token: t.refresh }).finally(function () { renewing = null; });
-      try { await renewing; } catch (e) {
-        throw signedOut('Your sign-in has run out. Please sign in again; your unpublished changes are kept.');
-      }
-      t = JSON.parse(localStorage.getItem(KEY));
+  async function ask(method, url, auth, body, raw) {
+    var r = await fetch(/^https:/.test(url) ? url : REPO + url, {
+      method: method,
+      cache: 'no-cache',
+      headers: {
+        Authorization: 'Bearer ' + auth,
+        // no X-GitHub-Api-Version: GitHub refuses a version it has retired (2022-11-28 in March 2028), while requests that
+        // name none move on to the next one by themselves
+        Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json'
+      },
+      body: body && JSON.stringify(body)
+    });
+    if (r.ok) return raw ? r.text() : r.json();
+    var answer = await r.json().catch(function () { return {}; });
+    throw Object.assign(new Error('GitHub answered ' + r.status + (answer.message ? ': ' + answer.message : '')), { status: r.status });
+  }
+
+  // The kept key stays: while a password is being set up it is not installed yet, and setup.js still needs it.
+  function refused() {
+    me = pass = null;
+    return Object.assign(new Error('GitHub does not accept this sign-in. The password may have been changed, or this ' +
+      'computer\'s clock may be wrong. Please sign in again; your unpublished changes are kept.'), { signedOut: true });
+  }
+
+  // GitHub gives the App a token for one hour. This one only works on the website's repository.
+  async function newPass() {
+    try {
+      var note = await ZA.key.note(me.key, me.app), at = await ask('GET', '/installation', note);
+      return await ask('POST', API + '/app/installations/' + at.id + '/access_tokens', note, { repositories: [C.repo] });
+    } catch (e) {
+      // 404: the App was deleted (that is how a password is changed) or taken off the repository
+      throw e.status === 401 || e.status === 404 ? refused() : e;
     }
-    return t.access;
+  }
+
+  // bad: a token GitHub just turned down
+  async function token(bad) {
+    if (!me) throw Object.assign(new Error('Please sign in.'), { signedOut: true });
+    var seen = pass, p = seen && await seen;
+    // renewed five minutes early so a publish never starts on a token about to run out; calls that need a new one at
+    // the same moment share it
+    if (pass === seen && (!p || p.token === bad || Date.now() > Date.parse(p.expires_at) - 5 * 60 * 1000)) {
+      var mine = pass = newPass();
+      mine.catch(function () { if (pass === mine) pass = null; });
+    }
+    return (await pass).token;
   }
 
   async function api(method, url, body, raw) {
-    for (var attempt = 0; ; attempt++) {
-      var r = await fetch(/^https:/.test(url) ? url : REPO + url, {
-        method: method,
-        cache: 'no-cache',
-        headers: {
-          Authorization: 'Bearer ' + await token(attempt > 0),
-          Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28'
-        },
-        body: body && JSON.stringify(body)
-      });
-      // a token GitHub no longer accepts (revoked, or the clock was off) gets one renewal before giving up
-      if (r.status === 401 && attempt === 0) continue;
-      if (r.status === 401) throw signedOut('GitHub no longer accepts your sign-in. Please sign in again; your unpublished changes are kept.');
-      if (!r.ok) {
-        var answer = await r.json().catch(function () { return {}; });
-        throw Object.assign(new Error('GitHub answered ' + r.status + (answer.message ? ': ' + answer.message : '')), { status: r.status });
-      }
-      return raw ? r.text() : r.json();
+    var t = await token();
+    try { return await ask(method, url, t, body, raw); } catch (e) {
+      if (e.status !== 401) throw e;
+    }
+    // GitHub can need a few seconds until a brand-new token works everywhere
+    var next = await token(t);
+    await new Promise(function (go) { setTimeout(go, 3000); });
+    try { return await ask(method, url, next, body, raw); } catch (e) {
+      throw e.status === 401 ? refused() : e;
     }
   }
 
@@ -86,49 +105,29 @@
   }
 
   ZA.github = {
-    signedIn: function () { return !!localStorage.getItem(KEY); },
+    ask: ask,
 
-    // PKCE: the code GitHub hands back is only good together with a secret that never left this browser
-    signIn: async function () {
-      var verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
-      var state = b64url(crypto.getRandomValues(new Uint8Array(16)));
-      var challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-      sessionStorage.setItem(START, JSON.stringify({ verifier: verifier, state: state }));
-      location.href = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({
-        client_id: C.clientId, redirect_uri: here(), state: state, code_challenge: challenge, code_challenge_method: 'S256'
-      });
+    // who is signed in on this browser from before, if anyone
+    resume: async function () {
+      me = await shelf(function (s) { return s.get('me'); });
+      return me;
     },
 
-    // back from GitHub's sign-in page with ?code=...&state=... (or ?error=... when the person said no)
-    finish: async function () {
-      var q = new URLSearchParams(location.search);
-      if (!q.has('code') && !q.has('error')) return;
-      var started = JSON.parse(sessionStorage.getItem(START) || 'null');
-      sessionStorage.removeItem(START);
-      history.replaceState(null, '', location.pathname + location.hash);
-      // checked first, and GitHub's own words are not shown: anyone can make a link to this page with any ?error text
-      if (!started || q.get('state') !== started.state) throw new Error('That sign-in was not started from this page. Please sign in again.');
-      if (q.has('error')) throw new Error('Signing in was cancelled on GitHub. Please try again.');
-      try {
-        await helper('/token', { code: q.get('code'), code_verifier: started.verifier, redirect_uri: here() });
-      } catch (e) {
-        throw new Error('Signing in did not work: ' + e.message + '. Please try again.');
+    signIn: async function (username, password, file) {
+      var key;
+      try { key = await ZA.key.unlock(username, password, file); } catch (e) {
+        throw new Error('That username or password is not right.');
       }
+      pass = null;
+      me = { name: username.trim(), app: file.app, key: key };
+      // if the browser refuses to keep it (some private windows), the sign-in lasts until the page is closed
+      await shelf(function (s) { return s.put(me, 'me'); }).catch(function () {});
+      return me;
     },
 
-    signOut: function () { localStorage.removeItem(KEY); },
-
-    user: async function () {
-      var u = await api('GET', API + '/user');
-      return { login: u.login, name: u.name || u.login, avatar: u.avatar_url };
-    },
-
-    // false also when the repository is invisible to this sign-in (no access, or the App is not installed on it)
-    canPush: async function () {
-      try { return !!(await api('GET', REPO)).permissions.push; } catch (e) {
-        if (e.status === 404 || e.status === 403) return false;
-        throw e;
-      }
+    signOut: function () {
+      me = pass = null;
+      return shelf(function (s) { return s.delete('me'); }).catch(function () {});
     },
 
     load: async function (names) {

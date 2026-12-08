@@ -38,6 +38,11 @@ textarea { display:block; resize:vertical; }
 .card > p { margin-bottom:20px; }
 .card .msg { padding:12px 14px; background:var(--accent-soft); border-radius:8px; }
 .card .help { margin-top:10px; }
+.card form > input { margin-bottom:16px; }
+.check { display:flex; align-items:center; gap:10px; min-height:44px; margin:-8px 0 12px; cursor:pointer; }
+.check input { width:20px; min-height:20px; accent-color:var(--accent); }
+.stack { display:grid; gap:10px; }
+.card section > p { margin-bottom:20px; }
 .local { margin-top:24px; padding-top:24px; border-top:1px solid var(--line); }
 
 /* Top bar: lab name, the pages, and the actions. Below laptop width the pages get a row of their own. */
@@ -54,13 +59,15 @@ textarea { display:block; resize:vertical; }
 .acts { display:flex; align-items:center; gap:8px; margin-left:auto; }
 .count { display:inline-block; min-width:24px; margin-left:6px; padding:0 7px; border-radius:12px; background:#fff; color:var(--accent); font-size:13px; line-height:24px; }
 .me { position:relative; }
-#me { display:flex; align-items:center; gap:8px; padding:0 10px; border-color:transparent; }
-#me img { width:30px; height:30px; border-radius:50%; }
+#me { padding:0 10px; border-color:transparent; }
 .menu { position:absolute; right:0; top:calc(100% + 6px); z-index:10; min-width:220px; padding:6px; background:var(--raised); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 40px rgba(22,23,26,.18); }
 .menu a, .menu button { display:flex; align-items:center; width:100%; min-height:44px; padding:0 12px; border:0; border-radius:6px; background:none; color:var(--ink); text-decoration:none; text-align:left; }
 .menu a:hover, .menu button:hover { background:var(--surface); }
-@media (max-width:1180px) {
+@media (max-width:1420px) {
   .tabs { order:3; flex-basis:100%; }
+}
+@media (max-width:480px) {
+  .acts { flex-wrap:wrap; justify-content:flex-end; }
 }
 
 /* The page and the panel side by side; on a narrow screen the panel slides over the page. With the panel closed, a

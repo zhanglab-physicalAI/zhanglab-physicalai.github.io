@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set the editor's password | Zhang Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main class="signin">
+  <div class="card">
+    <h1>Set the editor's password</h1>
+    <p id="msg" class="msg" role="alert" hidden></p>
+
+    <section id="create" hidden>
+      <p id="old" hidden>The editor has a password already. It keeps working until its App is deleted, so do that first: in <a class="apps" target="_blank" rel="noopener">the organization's GitHub Apps</a> press <b>Edit</b> beside "Zhang Lab site editor", then <b>Advanced</b> and <b>Delete GitHub App</b>. Nobody can sign in from then on until you finish here.</p>
+      <p><b>Step 1 of 3.</b> GitHub makes a key that can change this website and nothing else. Sign in to GitHub there as an owner of the lab's organization, and press <b>Create GitHub App</b>.</p>
+      <form id="to-github" method="post">
+        <input type="hidden" name="manifest">
+        <button class="primary wide">Continue to GitHub</button>
+      </form>
+      <p class="help">If GitHub says that the name is taken, an App from before is still there. Do not choose another name: the old password would keep working. Delete that App in <a class="apps" target="_blank" rel="noopener">the organization's GitHub Apps</a> (Edit, Advanced, Delete GitHub App), then continue here.</p>
+    </section>
+
+    <section id="choose" hidden>
+      <p><b>Step 2 of 3.</b> Choose the username and password that everyone editing the website will use. Please write them down: nobody can look them up later, and a lost password means doing this setup again.</p>
+      <form id="pair">
+        <label class="label" for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label class="label" for="password">Password</label>
+        <p class="help">At least 16 characters, made by a password generator and not used anywhere else.</p>
+        <input id="password" name="password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required>
+        <label class="label" for="again">The same password again</label>
+        <input id="again" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required>
+        <label class="check"><input type="checkbox" id="reveal"> Show password</label>
+        <button id="save" class="primary wide">Save</button>
+      </form>
+    </section>
+
+    <section id="install" hidden>
+      <p><b>Step 3 of 3.</b> Let the key into the website's repository. On GitHub, choose <b>Only select repositories</b>, pick <b id="repo"></b> and nothing else, and press <b>Install</b> (or <b>Save</b>).</p>
+      <div class="stack">
+        <button type="button" id="to-install" class="primary wide">Continue to GitHub</button>
+        <button type="button" id="check" class="wide">I have done this</button>
+        <button type="button" id="restart" class="quiet wide">Start again</button>
+      </div>
+    </section>
+
+    <section id="done" hidden>
+      <p id="done-text"></p>
+      <form id="open" action="./" hidden>
+        <button class="primary wide">Open the editor</button>
+        <p class="help">The first time, two settings on GitHub are left to do: steps 4 and 5 of <a href="https://github.com/zhanglab-physicalAI/zhanglab-physicalai.github.io/blob/main/admin/README.md#setting-the-password-once" target="_blank" rel="noopener">Setting the password</a>.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="key.js"></script>
+<script src="github.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

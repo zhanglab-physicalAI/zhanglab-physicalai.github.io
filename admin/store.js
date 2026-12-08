@@ -4,7 +4,6 @@
 (function () {
   var ZA = window.ZA;
   var KEY, SHELF;   // where the unpublished work is kept, one place for each mode (see start)
-  var by = '';      // the GitHub account editing; kept with the work, as a computer may be shared
   var files = {};   // name ("people") -> { base, now, data }
   var images = {};  // path ("img/jane-doe.jpg") -> Blob of a picture not yet published
   var urls = {};    // path -> blob: address the frame and the panel show it from
@@ -66,15 +65,13 @@
     // whether a picture is on the site or waiting to be published
     has: function (path) { return !!images[path] || refs(pageData('base')).indexOf(path) >= 0; },
 
-    // texts: the site's files as just read; mode: 'github' or 'local'; login: the GitHub account ('' in local mode).
-    // Returns the names of files edited here that the site has changed since, and the account that made the kept
-    // changes when it is not this one.
-    start: async function (texts, mode, login) {
+    // texts: the site's files as just read; mode: 'github' or 'local'.
+    // Returns the names of files edited here that the site has changed since.
+    start: async function (texts, mode) {
       // edits made in local test mode are kept apart, so they can never be published to the live site
       KEY = 'zl-admin-work-' + mode;
       SHELF = 'zl-admin-pictures-' + mode;
-      by = login;
-      var kept = JSON.parse(localStorage.getItem(KEY) || '{"files":{}}'), saved = kept.files;
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{"files":{}}').files;
       Object.keys(texts).forEach(function (n) {
         var s = saved[n];
         files[n] = { base: s ? s.base : texts[n], now: texts[n], data: s ? s.data : JSON.parse(texts[n]) };
@@ -84,10 +81,7 @@
         keep(req.url.slice(prefix.length), await (await shelf.match(req)).blob());
       }));
       prune();
-      return {
-        stale: Object.keys(saved).filter(function (n) { return files[n] && saved[n].base !== texts[n]; }),
-        by: Object.keys(saved).length && kept.by !== login ? kept.by : ''
-      };
+      return Object.keys(saved).filter(function (n) { return files[n] && saved[n].base !== texts[n]; });
     },
 
     save: function () {
@@ -95,7 +89,7 @@
       Object.keys(files).forEach(function (n) {
         if (changed(n)) keepers[n] = { base: files[n].base, data: files[n].data };
       });
-      localStorage.setItem(KEY, JSON.stringify({ by: by, files: keepers }));
+      localStorage.setItem(KEY, JSON.stringify({ files: keepers }));
     },
 
     addImage: function (path, blob) {

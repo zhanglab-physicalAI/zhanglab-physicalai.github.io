@@ -7,7 +7,7 @@ picture opens the form at that place. Changes stay in the editor (and survive cl
 presses **Publish changes**. Publishing makes one commit to the `main` branch of this repository, and GitHub Pages
 puts it live about a minute later.
 
-Anyone whose GitHub account has write access to this repository can use it. Nothing else is needed on their computer.
+Everyone who edits the site signs in with the same username and password. No GitHub account is needed.
 
 ## Files
 
@@ -15,17 +15,19 @@ Anyone whose GitHub account has write access to this repository can use it. Noth
 |---|---|
 | `index.html` | The editor page: sign-in screen, top bar with the page tabs, the page frame, the side panel, the dialogs. Marked `noindex`. |
 | `admin.css` | Its look: the site's own fonts and colours, large buttons for a tablet. |
-| `config.js` | Repository, branch, the live site's address, and the two sign-in values (GitHub App Client ID, sign-in helper address). |
+| `config.js` | Repository, branch, and the live site's address. |
 | `schema.js` | One entry per page: which data file feeds it and a form field for every value in that file, in the file's own order, with labels and help text. |
 | `store.js` | The working copy: the data as read from the site, the data being edited, new pictures. Keeps unpublished work in the browser (localStorage for data, Cache Storage for pictures) and works out what publishing writes. |
-| `github.js` | Sign-in through the GitHub App, reading the data files from GitHub, publishing as one commit. |
+| `key.json` | The site's GitHub key, encrypted with the username and password. Written by `setup.html`; not there until a password is set. |
+| `key.js` | Locks and unlocks that key, and signs with it. |
+| `github.js` | Signing in, reading the data files from GitHub, publishing as one commit. |
 | `local.js` | Local test mode: reads and writes the files of the folder the editor is served from (see "Testing on your own computer"). |
 | `form.js` | Builds the forms from `schema.js`: text boxes, paragraph boxes with Bold/Italic/Link/subscript/superscript, lists (add, delete, move up and down, drag). |
 | `picture.js` | Choosing a picture, cropping it to the shape the page uses, shrinking it, naming it. |
 | `papers.js` | Publication page: "Add paper by DOI" (OpenAlex) and the Cite button's texts (doi.org). |
 | `review.js` | The list shown before publishing: every changed value, with its label, before and after. |
 | `editor.js` | Ties it together: sign-in screen, tabs, the page frame, clicks on the page, the panel, publishing, discarding. |
-| `sign-in-worker.js` | Code of the sign-in helper, which runs on Cloudflare (not loaded by the page). |
+| `setup.html`, `setup.js` | Sets or changes the username and password. |
 
 Outside this folder the editor relies on:
 
@@ -34,7 +36,8 @@ Outside this folder the editor relies on:
   `members.3.email`) so a click can find its form field. The site's own e-mail link handler does nothing while editing.
 - `js/render/*.js`: the same drawing code draws the public page and the editor's preview.
 - `Research.html`: its picture viewer does nothing while editing.
-- `tools/serve.py` (in the lab's `Lab Webside Update` folder, not in this repository): accepts the local test mode's writes.
+- `tools/serve.py` (in the lab's `Lab Webside Update` folder, not in this repository): accepts the local test mode's
+  writes.
 
 ## How it works
 
@@ -48,14 +51,17 @@ Outside this folder the editor relies on:
   button at the top of the page's form too, and in the form of a person or a group (with that group chosen) or of a
   news item. An item added and left without anything typed into it is taken out again.
 - **Unpublished work** is kept in this browser until it is published or discarded. Tabs with changes have a red dot.
-  **Discard** drops the changes of the current page or of all pages. The work remembers which GitHub account made it:
-  when someone else signs in on the same browser, the editor asks whether to keep or discard it. Work from the local
-  test mode is kept apart from GitHub work, so a test can never be published to the live site.
-- **Publishing** lists every changed value with its label, before and after (`review.js`), then writes one commit with a message like
-  "Update People page (site editor)". If someone else (or the weekly paper job) changed the same data file on GitHub
-  since the editing began, nothing is published: the editor says which page, and offers to load the latest version so
-  the change can be made again. A change to another file meanwhile is fine; the commit is built on top of it.
-  The menu under your name links to **History of changes** (the repository's list of commits; in GitHub Desktop, "Revert Changes in Commit" undoes one).
+  **Discard** drops the changes of the current page or of all pages. On a shared computer the next person finds it there
+  too; the list shown before publishing has every change in it. Work from the local test mode is kept apart from GitHub
+  work, so a test can never be published to the live site. Safari deletes unpublished work, and the sign-in, after seven
+  days of use without a visit to the website, so publish within a week there.
+- **Publishing** lists every changed value with its label, before and after (`review.js`), then writes one commit with a
+  message like "Update People page (site editor)". If someone else (or the weekly paper job) changed the same data file
+  on GitHub since the editing began, nothing is published: the editor says which page, and offers to load the latest
+  version so the change can be made again. A change to another file meanwhile is fine; the commit is built on top of it.
+  The menu under the username links to **History of changes** (the repository's list of commits; in GitHub Desktop,
+  "Revert Changes in Commit" undoes one). Everything published here appears there as "zhang-lab-site-editor[bot]": with
+  one shared sign-in, the history shows what changed and when, but not who did it.
 - **Pictures** are cropped to the shape the page shows (square for people's photos, the portrait's 400:460, 4:3 for
   the home page photo, anything for the rest), shrunk to at most 2000 px on the longest side (people's photos to the
   240 px squares the People page uses), saved as JPEG (quality 0.85) or kept as PNG when they come as PNG, and named
@@ -72,99 +78,73 @@ Outside this folder the editor relies on:
 - **Publications.** "Add paper by DOI" asks OpenAlex for the title, authors, journal, year, OpenAlex ID and PDF link,
   puts the paper at the top of its year and sets the "Updated ..." note to today. It then asks doi.org for the seven
   Cite texts, with the same Accept headers as `tools/add_new_publications.py` (this works from the browser; tested in
-  December 2026). If that fails, the paper is added without them, and "Fetch them now" in its form asks again. OpenAlex gives
-  the year a paper came out online; the page uses the journal issue's year, so check it.
-  Deleting a paper does not stop the weekly paper job from adding it back: for that, add its ID to `exclude_works` in
-  the job's configuration (see `tools/README.md`).
-  The weekly paper job is planned and does not run yet (December 2026).
+  December 2026). If that fails, the paper is added without them, and "Fetch them now" in its form asks again. OpenAlex
+  gives the year a paper came out online; the page uses the journal issue's year, so check it. Deleting a paper does not
+  stop the weekly paper job from adding it back: for that, add its ID to `exclude_works` in the job's configuration (see
+  `tools/README.md`). The weekly paper job is planned and does not run yet (December 2026).
 
 ## How sign-in works
 
-A page on GitHub Pages cannot keep a secret, and GitHub only hands out sign-in tokens to whoever knows the GitHub
-App's client secret. So a small helper on Cloudflare (`sign-in-worker.js`) holds the secret and does that one step.
+There is no server and no list of users. The website's GitHub key is in this repository, in `admin/key.json`, encrypted
+with the username and password; signing in means decrypting it in the browser.
 
-1. **Sign in with GitHub** sends the browser to GitHub with the App's Client ID, this page's address, a random
-   `state` and a PKCE `code_challenge` (the SHA-256 of a random `code_verifier` that stays in the browser).
-2. The person signs in on GitHub and, the first time, approves "Zhang Lab site editor".
-3. GitHub sends the browser back to the editor with `?code=...&state=...`. The editor checks `state`, removes the code
-   from the address, and posts the code, the `code_verifier` and the page address to the helper's `/token`.
-4. The helper adds the client secret, asks GitHub for the token and passes GitHub's answer back. It stores nothing.
-5. The editor keeps the token (valid 8 hours) and the refresh token (valid 6 months) in this browser's localStorage.
-   Shortly before the token runs out, it gets a new one through the helper's `/refresh`. **Sign out** forgets both.
-6. It asks GitHub who is signed in (`GET /user`) and whether they may change the repository
-   (`GET /repos/zhanglab-physicalAI/zhanglab-physicalai.github.io`, `permissions.push`). If not, it says that an owner
-   of the organization must give that account write access.
+1. The setup page has GitHub create a **GitHub App** (GitHub's name for a program with its own key) that can read and
+   write the files of this one repository and nothing else. Its key does not expire and belongs to the organization, so
+   it keeps working when people leave.
+2. The page encrypts that key: the username and password go through PBKDF2 (SHA-256, 1,000,000 rounds, random salt) and
+   the result is the AES-256-GCM key that locks it. Only the locked key is saved. The password itself is stored nowhere,
+   which is also why nobody can look it up.
+3. Signing in unlocks the key in the browser. With it the editor signs a short note (a JWT) that GitHub exchanges for a
+   token that works for one hour on this repository; the editor gets a new one when needed.
+4. The browser stays signed in until **Sign out** (Safari: at most seven days without a visit). It keeps the key in
+   IndexedDB in a form it can sign with but that no page can read out.
 
-A token can only do what both the App and the person may do: read and write files in this one repository.
+**What this rests on.** `key.json` is public, so anyone can try passwords on a copy of it, as often as they like and
+without anybody noticing. A long random password makes that hopeless; a short or reused one, or one made of words, does
+not. GitHub's own advice is to keep App keys on a server. This site has none on purpose: there is nothing to pay for,
+update or move in the coming years. The worst someone with the password can do is change this website's
+files; the lab's other repositories are out of reach, and the history brings everything back (step 4 below protects it).
 
-**Where the sign-in is kept.** The tokens, and the unpublished work, are in the localStorage of the site's address,
-`https://zhanglab-physicalai.github.io`. GitHub serves the Pages site of every other repository of the organization
-from that same address (`https://zhanglab-physicalai.github.io/<repository>/`), and a script on any of those pages could
-read them. So no other repository of zhanglab-physicalAI may publish a GitHub Pages site (step 5 below). The helper's
-`ALLOWED_ORIGINS` only keeps other web sites' pages from using it in a browser; it is not a lock, as a program can
-send any origin.
+**Keep the address to the editor.** A signed-in browser keeps its sign-in under the address
+`https://zhanglab-physicalai.github.io`. GitHub serves the Pages site of every other repository of the organization from
+that same address, and a script there could publish with it. So no other repository of zhanglab-physicalAI may have a
+GitHub Pages site (step 5 below; owners can still make one, so they should not).
 
-## Setting up sign-in (once)
+## Setting the password (once)
 
-You need to be an owner of the zhanglab-physicalAI organization on GitHub, and a free Cloudflare account.
+You need to be an owner of the zhanglab-physicalAI organization on GitHub. It takes about five minutes.
 
-### 1. Create the GitHub App
+1. Have the username and a password ready: at least 16 characters from a password generator, used nowhere else.
+2. Open https://zhanglab-physicalai.github.io/admin/setup.html and press **Continue to GitHub**. GitHub shows the name
+   of the App; press **Create GitHub App**.
+3. Back on the setup page, type the username and the password and press **Save**. Then **Continue to GitHub** again:
+   choose **Only select repositories**, pick `zhanglab-physicalai.github.io` and nothing else, and press **Install**.
+   The page refuses to go on if the App can reach another repository. It then saves `key.json` (a commit on `main`) and
+   says when the live site has it.
+4. Protect the history, so that nobody with the password can erase it: in the repository's **Settings > Rules >
+   Rulesets > New branch ruleset**, name it, set **Enforcement status** to **Active**, add the default branch under **Target
+   branches**, leave **Restrict deletions** and **Block force pushes** ticked and everything else unticked, and press
+   **Create**.
+5. Keep other sites off the editor's address (why: see above): in the organization's **Settings > Member privileges >
+   Pages creation**, untick **Public** and press **Save**.
 
-1. On GitHub open the organization, then **Settings > Developer settings > GitHub Apps > New GitHub App**
-   (https://github.com/organizations/zhanglab-physicalAI/settings/apps/new). Creating it under the organization, not a
-   personal account, keeps it working when people leave.
-2. Fill in:
-   - **GitHub App name**: `Zhang Lab site editor` (names are unique on GitHub; add a word if it is taken). People see
-     this name when they first sign in.
-   - **Homepage URL**: `https://zhanglab-physicalai.github.io/`
-   - **Callback URL**: `https://zhanglab-physicalai.github.io/admin/` Then **Add Callback URL** and add
-     `http://localhost:8001/admin/` for testing on a computer (see below). Both must end with `/admin/`.
-   - **Expire user authorization tokens**: leave ticked (8-hour tokens with a 6-month refresh token).
-   - **Request user authorization (OAuth) during installation**: leave unticked.
-   - **Enable Device Flow**: leave unticked.
-   - **Setup URL**: leave empty.
-   - **Webhook**: untick **Active**. No webhook is needed.
-   - **Permissions > Repository permissions > Contents**: **Read and write**. Leave everything else at "No access"
-     ("Metadata: Read-only" is added by GitHub and must stay). No organization or account permissions.
-   - **Where can this GitHub App be installed?**: **Only on this account**.
-3. Press **Create GitHub App**.
-4. On the App's page (**General**), copy the **Client ID** (it starts with `Iv`). Under **Client secrets** press
-   **Generate a new client secret** and copy it straight away: GitHub shows it only once. A private key is not needed.
-5. In the App's left menu choose **Install App**, press **Install** next to zhanglab-physicalAI, choose
-   **Only select repositories**, pick `zhanglab-physicalai.github.io`, and press **Install**.
+Give people the password in person or through a password manager, not by e-mail.
 
-### 2. Create the sign-in helper on Cloudflare
+## Changing the password
 
-1. Sign in at https://dash.cloudflare.com (the free plan is enough).
-2. Open **Workers & Pages** (under **Compute**), press **Create**, choose to start from **Hello World**, name it
-   `zhanglab-sign-in`, and press **Deploy**.
-3. Press **Edit code**, replace everything with the contents of `admin/sign-in-worker.js`, and press **Deploy**.
-4. Open the worker's **Settings > Variables and Secrets** and add three, then press **Deploy**:
-   - `GITHUB_CLIENT_ID`, type **Text**: the App's Client ID.
-   - `GITHUB_CLIENT_SECRET`, type **Secret**: the client secret.
-   - `ALLOWED_ORIGINS`, type **Text**: `https://zhanglab-physicalai.github.io,http://localhost:8001`
-     (the sites whose editor may use the helper, without a trailing slash, comma-separated).
-5. Copy the worker's address from its page, for example `https://zhanglab-sign-in.example.workers.dev`.
-   Opened in a browser it says "Not found": that is right, it only answers the editor.
+Do this when someone who knows it leaves the lab, or when it was lost or seen by others. Encrypting the same key again
+would not help, because the old `key.json` stays in the history and the old password still opens it. So the key itself
+is replaced:
 
-### 3. Fill in `admin/config.js`
-
-Put the Client ID in `clientId` and the worker's address in `helper`, then commit and push (GitHub Desktop). About a
-minute later the editor's **Sign in with GitHub** button works.
-
-### 4. Give people access
-
-Everyone who should edit the site needs a GitHub account with write access to the repository: on GitHub open the
-repository, then **Settings > Collaborators and teams > Add people** (or add a team) with the **Write** role.
-Someone without it can sign in but is told to ask an organization owner for access.
-
-### 5. Keep the editor's address to the editor
-
-1. In the organization's **Settings > Member privileges > Pages creation**, untick **Public** (and **Private**, where
-   it is offered) and press **Save**. Members then cannot turn on GitHub Pages for other repositories of the
-   organization; owners still can, so they should not either.
-2. Check the organization's other repositories: in each, **Settings > Pages** must say that the site is not published
-   (or the site must use its own custom domain). See "Where the sign-in is kept" above for why.
+1. On GitHub open the organization's **Settings > Developer settings > GitHub Apps** (the setup page links to it), press
+   **Edit** beside "Zhang Lab site editor", then **Advanced** and **Delete GitHub App**. From then on the old password
+   opens nothing, and every browser that was signed in is signed out.
+2. If someone may have misused the old password, look through the repository's history before going on. The editor only
+   changes `data/*.json` and pictures (and the setup page `admin/key.json`). Undo any other change that the person who
+   looks after the code does not recognise, above all in `admin/`, `js/` and the `.html` files and whatever name is on
+   it, then wait ten minutes and reload the setup page: altered code there could pass on the new password.
+3. Go through the setup (steps 1 to 3 above) with the new password. The App must get the same name as before; GitHub
+   calling it "taken" means the old one is not deleted yet.
 
 ## Testing on your own computer
 
@@ -176,7 +156,7 @@ Someone without it can sign in but is told to ask an organization owner for acce
 2. Open http://localhost:8001/admin/ and press **Test on this computer** (offered only on localhost).
 3. Edit and publish as usual. Publishing writes `data/*.json` and the pictures in the working copy; `git diff` shows
    what changed, and `git checkout -- data img pubPIC teachingPIC` plus deleting new pictures undoes it.
-4. **Sign out** (top right) leaves test mode.
+4. **Local test** (top right) > **Leave test mode** ends it.
 
 Without `tools/serve.py`, run `python3 -m http.server 8001` in the repository's folder and open the same address:
 everything can be tried there except saving.
@@ -186,9 +166,9 @@ that already holds pictures, one folder deep; it deletes only pictures. It accep
 as `http://localhost:...`: other devices on the network can view the pages but not change anything. If publishing in
 test mode says "This preview server cannot save files", the server is an older `serve.py`: stop it and start it again.
 
-**GitHub mode from your computer**: with `http://localhost:8001/admin/` among the App's callback URLs and
-`http://localhost:8001` in `ALLOWED_ORIGINS`, **Sign in with GitHub** works on localhost too. It publishes to the real
-repository, so the live site changes.
+**GitHub mode from your computer**: once the current `admin/key.json` is in your copy (pull it, and again after every
+password change), the username and password work on localhost too. That publishes to the real repository, so the live
+site changes.
 
 ## Changing the editor
 
@@ -202,26 +182,27 @@ repository, so the live site changes.
 
 | What you see | What to check |
 |---|---|
-| "Sign-in is not set up yet" | `config.js` needs `clientId` and `helper`. |
-| GitHub says the redirect_uri is not associated with the application | The App's callback URLs must include the editor's address exactly, ending in `/admin/`. |
-| "Signing in did not work: ..." | The worker's three variables; the client secret may have been deleted on GitHub (make a new one, put it in `GITHUB_CLIENT_SECRET`). The worker's **Logs** tab on Cloudflare shows what happened. |
-| "... cannot change the website yet" | The account needs write access (above), and the App must be installed on the repository. |
-| "Your sign-in has run out" or "GitHub no longer accepts your sign-in" | Sign in again. Unpublished changes are kept. (A refresh token unused for 6 months, a removed App, or a revoked approval all end a sign-in.) |
+| "No password has been set yet" | `admin/key.json` is missing: go through "Setting the password". |
+| "That username or password is not right" | Type it with **Show password** ticked. If it is lost, change it (above). |
+| "GitHub does not accept this sign-in" | The password was changed, the App was deleted or is no longer installed on the repository (the organization's **Settings > GitHub Apps**), or the computer's clock is off by more than a minute. If the App is gone, set the password again. |
+| During the setup, GitHub says the name is taken | An App from before is still there, perhaps from a setup that was not finished. Delete it (step 1 of "Changing the password"). Do not choose another name: the old password would keep working. |
+| During the setup, GitHub cannot load the App's manifest or shows an empty form | Signing in to GitHub took too long. Go back to the setup page and press **Continue to GitHub** again. |
 | "Nothing was published: GitHub answered 403 / 404" | The App's permission (Contents: Read and write) or its installation on the repository was changed. |
 | "Nothing was published: GitHub answered 422 ..." | A rule on the repository (a protected `main` branch, a ruleset) refuses commits from the editor. |
-| A computer with a sign-in was lost or stolen | Its owner opens GitHub's **Settings > Applications > Authorized GitHub Apps** and revokes "Zhang Lab site editor"; that ends every sign-in of that account at once. An organization owner can also remove the account's write access to the repository. |
+| A computer with a sign-in was lost or stolen | Change the password (above). That signs out every computer. |
 | Published, but the site does not change | The repository's **Actions** tab shows the Pages build; the site must be published from `main`. |
 | The page in the editor looks wrong but the public page is fine | A field in `schema.js` no longer matches the data file or the drawing code. |
 
-**If GitHub changes something.** The editor uses only these REST endpoints, all in `github.js`, with the API version
-header `X-GitHub-Api-Version: 2022-11-28`: `GET /user`, `GET /repos/{owner}/{repo}`,
-`GET /repos/{owner}/{repo}/git/ref/heads/main`, `GET .../git/commits/{sha}`, `GET .../git/trees/{sha}?recursive=1`,
-`GET .../contents/{path}?ref={sha}`, `POST .../git/blobs`, `POST .../git/trees`, `POST .../git/commits` and
-`PATCH .../git/refs/heads/main`. GitHub keeps each API version working for at least 24 months after it releases a newer
-one and announces removals on https://github.blog/changelog/. When a newer version comes, read its breaking changes for
-these endpoints, change the header in `github.js`, and try a publish in GitHub mode from localhost. The sign-in steps
-(authorize address, PKCE, token and refresh) are in `github.js` (`signIn`, `finish`, `helper`) and
-`sign-in-worker.js`; GitHub documents them under "Generating a user access token for a GitHub App".
+**If GitHub changes something.** The editor uses only these REST endpoints. In `github.js`: `GET
+/repos/{owner}/{repo}/installation`, `POST /app/installations/{id}/access_tokens`, `GET
+/repos/{owner}/{repo}/git/ref/heads/main`, `GET .../git/commits/{sha}`, `GET .../git/trees/{sha}?recursive=1`, `GET
+.../contents/{path}?ref={sha}`, `POST .../git/blobs`, `POST .../git/trees`, `POST .../git/commits` and `PATCH
+.../git/refs/heads/main`. In `setup.js` also `POST /app-manifests/{code}/conversions`, `GET /installation/repositories`
+and `PUT .../contents/admin/key.json`. The editor names no API version on purpose: GitHub refuses a version it has
+retired, but moves requests that name none on to the next one. If something stops working, read GitHub's "Breaking
+changes" page of the REST API for these endpoints, and try a publish in GitHub mode from localhost after a fix. GitHub
+documents the sign-in steps under "Generating a JSON Web Token (JWT) for a GitHub App" and "Generating an installation
+access token", and the setup page's under "Registering a GitHub App from a manifest".
 
 **If OpenAlex or doi.org change**: `papers.js` asks them the same way `tools/add_new_publications.py` does, so a fix
 to one usually belongs in both.

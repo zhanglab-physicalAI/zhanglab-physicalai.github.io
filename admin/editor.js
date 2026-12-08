@@ -98,47 +98,43 @@
     target.classList.add('flash');
   };
 
-  function signIn(message, who) {
+  async function signIn(message) {
     $('#app').hidden = true;
     $('#signin').hidden = false;
+    $('#local-box').hidden = !LOCAL;
+    say(message);
+    // no key.json: nobody has set a password yet (setup.html)
+    var r = await fetch('key.json', { method: 'HEAD', cache: 'no-cache' });
+    $('#who').hidden = r.status === 404;
+    $('#not-ready').hidden = r.status !== 404;
+  }
+
+  // fetch() says "Failed to fetch" when the network is down
+  function why(e) { return e instanceof TypeError ? 'The website could not be reached (is this computer online?)' : e.message; }
+
+  function say(message) {
     $('#signin-msg').textContent = message || '';
     $('#signin-msg').hidden = !message;
-    var ready = !!(C.clientId && C.helper);
-    $('#gh').hidden = !!who;
-    $('#gh').disabled = !ready;
-    $('#not-ready').hidden = ready || !!who;
-    $('#out').hidden = !who;
-    $('#local-box').hidden = !LOCAL;
   }
 
   async function start() {
     try {
-      await ZA.github.finish();
-      if (LOCAL && localStorage.getItem('zl-admin-mode') === 'local') return await open(ZA.local, { name: 'Local test', local: true });
-      if (!ZA.github.signedIn()) return signIn();
-      var who = await ZA.github.user();
-      if (!(await ZA.github.canPush())) {
-        return signIn('Your GitHub account "' + who.login + '" cannot change the website yet. An owner of the ' + C.owner +
-          ' organization must give this account write access to the ' + C.repo + ' repository (on GitHub: the ' +
-          'repository\'s Settings, then Collaborators and teams). If that is done already, the site editor\'s GitHub App ' +
-          'may not be installed on the repository yet (see admin/README.md).', who);
-      }
-      await open(ZA.github, who);
+      if (LOCAL && localStorage.getItem('zl-admin-mode') === 'local') return await open(ZA.local, 'Local test');
+      var me = await ZA.github.resume();
+      if (!me) return signIn();
+      await open(ZA.github, me.name);
     } catch (e) {
-      signIn(e.signedOut ? e.message : 'Something went wrong: ' + e.message);
+      signIn(why(e));
     }
   }
 
-  async function open(backend, who) {
+  async function open(backend, name) {
     ZA.backend = backend;
-    var kept = await store.start(await backend.load(NAMES), backend === ZA.local ? 'local' : 'github', who.login || '');
-    var stale = kept.stale;
+    var stale = await store.start(await backend.load(NAMES), backend === ZA.local ? 'local' : 'github');
     $('#signin').hidden = true;
     $('#app').hidden = false;
-    $('#me-name').textContent = who.name;
-    $('#me-pic').hidden = !who.avatar;
-    if (who.avatar) $('#me-pic').src = who.avatar;
-    $('#signout').textContent = who.local ? 'Leave test mode' : 'Sign out';
+    $('#me').textContent = name;
+    $('#signout').textContent = backend === ZA.local ? 'Leave test mode' : 'Sign out';
     $('#history').href = 'https://github.com/' + C.owner + '/' + C.repo + '/commits/' + C.branch;
     // on a narrow screen the panel covers the page, so it waits until something is picked
     if (matchMedia('(max-width: 900px)').matches) $('#app').classList.add('panel-off');
@@ -147,17 +143,6 @@
       var t = titles(pagesOf(stale));
       ZA.toast('The ' + words(t) + ' page' + (t.length > 1 ? 's were' : ' was') + ' changed on the website after you began ' +
         'editing here, so your changes there cannot be published as they are. Use Discard on that page and make them again.');
-    }
-    // a lab computer may be shared: the next person to sign in should not publish someone else's work unawares
-    if (kept.by) {
-      var choice = await ZA.ask('This computer keeps unpublished changes (' + words(titles(changedPages())) + ') made by the ' +
-        'GitHub account "' + kept.by + '". Keep them, to publish them together with your own changes, or discard them?',
-        [['keep', 'Keep them'], ['drop', 'Discard them', 'danger']]);
-      if (choice === 'drop') {
-        store.discard(NAMES);
-        panel();
-        counts();
-      } else if (choice) store.save();
     }
   }
 
@@ -408,7 +393,11 @@
     c.deleted.forEach(function (p) { lines.push('Old picture taken off the site, as no page uses it any more: ' + p); });
     var go = await sheet('Publish these changes?', 'They go live on the website for everyone to see.', lines,
       [['', 'Cancel'], ['go', 'Publish', 'primary']]);
-    if (go) await publish(dirty, c);
+    try { if (go) await publish(dirty, c); } catch (e) {
+      // loading the latest version failed
+      if (e.signedOut) signIn(e.message);
+      else ZA.toast(why(e));
+    }
     $('#review').close();
   });
 
@@ -426,11 +415,9 @@
       await sheet('Published – the live site updates in about a minute.', '', lines, [['', 'Close', 'primary']]);
     } catch (e) {
       busy = false;
-      if (e.signedOut) return signIn(e.message);
+      if (e.signedOut) throw e;
       if (!e.conflict) {
-        // fetch() says "Failed to fetch" when the network is down
-        var why = e instanceof TypeError ? 'The website could not be reached (is this computer online?)' : e.message;
-        await sheet('Nothing was published', why + '. Your changes are still here' +
+        await sheet('Nothing was published', why(e) + '. Your changes are still here' +
           (e.stuck ? '.' : '; please try again in a moment.'), [], [['', 'Close', 'primary']]);
         return;
       }
@@ -487,14 +474,39 @@
     $('#me').setAttribute('aria-expanded', String(!$('#menu').hidden));
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.me')) $('#menu').hidden = true; });
-  $('#signout').addEventListener('click', function () {
-    ZA.github.signOut();
+  $('#signout').addEventListener('click', async function () {
+    // leaving the local test signs out too, so that nobody lands in the real editor without noticing
     localStorage.removeItem('zl-admin-mode');
+    await ZA.github.signOut();
+    signedOut.postMessage('');
     location.reload();
   });
+  // the editor's other tabs hold the key too, and must not stay open for the next person at this computer
+  var signedOut = new BroadcastChannel('zl-admin-signed-out');
+  signedOut.onmessage = function () { location.reload(); };
 
-  $('#gh').addEventListener('click', function () { ZA.github.signIn(); });
-  $('#out').addEventListener('click', function () { ZA.github.signOut(); signIn(); });
+  $('#who').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var go = $('#go');
+    go.disabled = true;
+    go.textContent = 'Signing in...';
+    say();
+    try {
+      var file = await fetch('key.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
+      var me = await ZA.github.signIn($('#username').value, $('#password').value, file);
+      await open(ZA.github, me.name);
+      $('#password').value = '';
+    } catch (err) {
+      say(why(err));
+    }
+    go.disabled = false;
+    go.textContent = 'Sign in';
+  });
+  $('#reveal').addEventListener('change', function () {
+    $('#password').type = this.checked ? 'text' : 'password';
+    // Chrome saves what a visible text box holds to disk, with the tab, unless the box says off
+    $('#password').autocomplete = this.checked ? 'off' : 'current-password';
+  });
   $('#local').addEventListener('click', function () {
     localStorage.setItem('zl-admin-mode', 'local');
     start();

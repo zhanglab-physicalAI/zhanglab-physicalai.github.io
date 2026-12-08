@@ -15,9 +15,16 @@
     <h1>Zhang Lab website</h1>
     <p>Change the website's pages here. Nothing goes live until you press <b>Publish changes</b>.</p>
     <p id="signin-msg" class="msg" role="alert" hidden></p>
-    <button type="button" id="gh" class="primary wide">Sign in with GitHub</button>
-    <p id="not-ready" class="help" hidden>Sign-in is not set up yet: admin/config.js still needs the GitHub App's Client ID and the sign-in helper's address (see admin/README.md).</p>
-    <button type="button" id="out" class="wide" hidden>Sign out</button>
+    <form id="who">
+      <label class="label" for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label class="label" for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+      <label class="check"><input type="checkbox" id="reveal"> Show password</label>
+      <button id="go" class="primary wide">Sign in</button>
+      <p class="help">Password lost? An owner of the lab's GitHub organization can set a new one on the <a href="setup.html">setup page</a>.</p>
+    </form>
+    <p id="not-ready" class="help" hidden>No password has been set yet. An owner of the lab's GitHub organization does that once, on the <a href="setup.html">setup page</a>.</p>
     <div id="local-box" class="local" hidden>
       <button type="button" id="local" class="wide">Test on this computer</button>
       <p class="help">Reads and writes the files in the folder this page is served from (by tools/serve.py). Nothing goes to GitHub.</p>
@@ -34,7 +41,7 @@
       <button type="button" id="discard">Discard</button>
       <button type="button" id="publish" class="primary">Publish changes <span id="count" class="count">0</span></button>
       <div class="me">
-        <button type="button" id="me" aria-haspopup="true" aria-expanded="false"><img id="me-pic" alt=""><span id="me-name"></span></button>
+        <button type="button" id="me" aria-haspopup="true" aria-expanded="false"></button>
         <div id="menu" class="menu" hidden>
           <a id="live" target="_blank" rel="noopener">Open the live site</a>
           <a id="history" target="_blank" rel="noopener">History of changes</a>
@@ -85,6 +92,7 @@
 <script src="config.js"></script>
 <script src="schema.js"></script>
 <script src="store.js"></script>
+<script src="key.js"></script>
 <script src="github.js"></script>
 <script src="local.js"></script>
 <script src="form.js"></script>
