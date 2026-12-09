@@ -13,10 +13,10 @@
       "doi": "10.1038/s41467-026-77186-9",
       "pdf": "https://www.nature.com/articles/s41467-026-77186-9.pdf",
       "figure": {
-        "image": "pubPIC/10.1038_s41467-026-77186-9.png",
+        "image": "pubPIC/10.1038_s41467-026-77186-9-2.png",
         "alt": "",
-        "width": 1000,
-        "height": 316,
+        "width": 439,
+        "height": 302,
         "caption": "Fig. 1",
         "license": "CC BY-NC-ND 4.0",
         "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
@@ -58,10 +58,10 @@
       "doi": "10.1016/j.jqsrt.2026.109817",
       "pdf": "https://www.sciencedirect.com/science/article/pii/S0022407326000117/pdfft",
       "figure": {
-        "image": "pubPIC/10.1016_j.jqsrt.2026.109817.jpg",
+        "image": "pubPIC/10.1016_j.jqsrt.2026.109817-2.jpg",
         "alt": "",
-        "width": 1000,
-        "height": 435,
+        "width": 505,
+        "height": 393,
         "caption": "Fig. 1",
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/"
@@ -94,10 +94,10 @@
       "doi": "10.1038/s41467-025-56811-z",
       "pdf": "https://www.nature.com/articles/s41467-025-56811-z.pdf",
       "figure": {
-        "image": "pubPIC/10.1038_s41467-025-56811-z.png",
+        "image": "pubPIC/10.1038_s41467-025-56811-z-2.png",
         "alt": "",
         "width": 678,
-        "height": 685,
+        "height": 459,
         "caption": "Fig. 1",
         "license": "CC BY-NC-ND 4.0",
         "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
@@ -112,9 +112,9 @@
       "doi": "10.1021/acsami.4c14865",
       "pdf": "https://pubs.acs.org/doi/pdf/10.1021/acsami.4c14865",
       "figure": {
-        "image": "pubPIC/10.1021_acsami.4c14865.jpg",
+        "image": "pubPIC/10.1021_acsami.4c14865-2.jpg",
         "alt": "",
-        "width": 646,
+        "width": 372,
         "height": 241,
         "caption": "Graphical abstract",
         "license": "CC BY 4.0",
