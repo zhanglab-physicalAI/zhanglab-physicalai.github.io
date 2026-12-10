@@ -19,10 +19,24 @@
 
   function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
 
+  function blob(c, type) { return new Promise(function (resolve) { c.toBlob(resolve, type, 0.85); }); }
+
+  // The file a picture becomes. A PNG that stays small keeps its sharp lines (a diagram); anything else becomes a JPEG
+  // (quality 0.85), or a WebP when it has see-through parts, which a JPEG would fill in. A large PNG figure can be
+  // 6 MB where a JPEG of it is 0.5 MB. Safari cannot write WebP and hands back a PNG instead.
+  async function encode(c, png) {
+    if (png) {
+      var b = await blob(c, 'image/png');
+      if (b.size <= 500 * 1024) return b;
+    }
+    var px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    for (var i = 3; i < px.length; i += 4) if (px[i] < 255) return blob(c, 'image/webp');
+    return blob(c, 'image/jpeg');
+  }
+
   // Shows the picture with a frame to drag and resize, then cuts and shrinks it. Resolves to
-  // { blob, box, width, height, png } or null when cancelled. A PNG stays a PNG (diagrams with sharp lines); the rest
-  // become JPEG at quality 0.85. again: the picture is already on the page; its frame starts where it was (again.box,
-  // when known), and leaving it there changes nothing.
+  // { blob, box, width, height } or null when cancelled; encode() picks the kind of file. again: the picture is
+  // already on the page; its frame starts where it was (again.box, when known), and leaving it there changes nothing.
   function crop(file, f, holder, again) {
     return new Promise(function (resolve) {
       var url = URL.createObjectURL(file), ratio = f.crop, box, first, W, H;
@@ -53,11 +67,8 @@
         c.height = Math.max(1, Math.round(r.h * s));
         var g = c.getContext('2d');
         g.imageSmoothingQuality = 'high';
-        // a transparent GIF or WebP saved as JPEG would otherwise turn black where it is clear
-        if (!png) { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
         g.drawImage(img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
-        c.toBlob(function (blob) { resolve({ blob: blob, box: box, width: c.width, height: c.height, png: png }); },
-          png ? 'image/png' : 'image/jpeg', 0.85);
+        encode(c, png).then(function (b) { resolve({ blob: b, box: box, width: c.width, height: c.height }); });
       }
 
       frame.onpointerdown = function (e) {
@@ -138,7 +149,8 @@
     if (!out) return false;
     var old = holder[f.key];
     var folder = old && old.indexOf('/') > 0 ? old.slice(0, old.lastIndexOf('/') + 1) : f.folder;
-    var path = await freeName(folder + ZA.slug(f.name(holder, ctx.item, ctx.data)), out.png ? '.png' : '.jpg', old);
+    var ext = { 'image/png': '.png', 'image/webp': '.webp' }[out.blob.type] || '.jpg';
+    var path = await freeName(folder + ZA.slug(f.name(holder, ctx.item, ctx.data)), ext, old);
     ZA.store.addImage(path, out.blob);
     cuts[path] = { file: file, box: out.box };
     ZA.put(holder, f.key, path, fields);

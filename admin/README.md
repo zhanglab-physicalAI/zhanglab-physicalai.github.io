@@ -62,15 +62,16 @@ Outside this folder the editor relies on:
   The menu under the username links to **History of changes** (the repository's list of commits; in GitHub Desktop,
   "Revert Changes in Commit" undoes one). Everything published here appears there as "zhang-lab-site-editor[bot]": with
   one shared sign-in, the history shows what changed and when, but not who did it.
-- **Pictures** are cropped to the shape the page shows (square for people's photos, the portrait's 400:460, 4:3 for
-  the home page photo, anything for the rest), shrunk to at most 2000 px on the longest side (people's photos to the
-  240 px squares the People page uses), saved as JPEG (quality 0.85) or kept as PNG when they come as PNG, and named
-  after what they show (`img/jane-doe.jpg`, `pubPIC/10.1021_acs.nanolett.5c03156.png`) in the folder the field already
-  uses. A name that is taken gets `-2`. Width and height are filled in. A picture that a publish leaves unused anywhere
-  in the data (a replaced photo, a removed figure) is deleted from the repository in the same commit; the history
-  keeps it. Just before the commit, the editor reads every data file again and keeps any picture one of them still
-  uses (another page may have started using it meanwhile). Before a picture is removed that is also used elsewhere,
-  the editor says so.
+- **Pictures** are cropped to the shape the page shows (square for people's photos, the portrait's 400:460, 4:3 for the
+  home page photo, anything for the rest), shrunk to at most 2000 px on the longest side (people's photos to the 240 px
+  squares the People page uses), saved as JPEG (quality 0.85), as WebP when they have see-through parts (Safari makes
+  those PNG), or kept as PNG when they come as PNG and stay under 500 KB (diagrams with sharp lines), and named after
+  what they show (`img/jane-doe.jpg`, `pubPIC/10.1021_acs.nanolett.5c03156.png`) in the folder the field already uses. A
+  name that is taken gets `-2`. Width and height are filled in. A picture that a publish leaves unused anywhere in the
+  data (a replaced photo, a removed figure) is deleted from the repository in the same commit; the history keeps it.
+  Just before the commit, the editor reads every data file again and keeps any picture one of them still uses (another
+  page may have started using it meanwhile). Before a picture is removed that is also used elsewhere, the editor says
+  so.
   **Crop** cuts a picture that is already on the page. The result is a new file, so another page showing the same
   picture keeps it whole. Until the editor is closed, pressing Crop again starts from the uncut picture; after that only
   the cut one exists, and getting a part back means Replace with the original file.
