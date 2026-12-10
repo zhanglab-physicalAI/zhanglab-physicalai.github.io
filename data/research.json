@@ -13,7 +13,7 @@
     {
       "title": "Computing Beyond von Neumann Architectures",
       "text": "Conventional von Neumann computing architectures physically separate memory and computation, requiring information to move continuously between them. This separation increasingly constrains computing performance and energy efficiency, particularly in data-intensive artificial intelligence applications. We explore unconventional devices and computing architectures that bring memory and computation together, harnessing intrinsic physical processes in materials and devices to enable more efficient information processing.",
-      "image": "img/research-computing-beyond-von-neumann-architectures.png",
+      "image": "img/research-computing-beyond-von-neumann-architectures.jpg",
       "alt": "Close-up of a processor die and its bond wires",
       "width": 2000,
       "height": 1718
@@ -21,7 +21,7 @@
     {
       "title": "In-Sensor Computing for Physical AI",
       "text": "Intelligence in the physical world requires more than computation. It requires the ability to perceive, interpret, and respond to the environment. Conventional sensory systems separate sensing from computation, creating substantial data movement, latency and energy overhead. We explore materials, devices and integrated systems that embed computational capabilities directly into sensory hardware, enabling efficient perception and real-time interaction with the physical world.",
-      "image": "img/research-in-sensor-computing-for-physical-ai.png",
+      "image": "img/research-in-sensor-computing-for-physical-ai.webp",
       "alt": "A human hand and a robotic hand holding tweezers; the robot's magnetic tactile sensor, its sensing-to-grasp loop, the skin's touch receptors, and a soft skin over a graphene Hall sensor and a MoS2 reservoir computing layer",
       "width": 1980,
       "height": 1926
