@@ -146,6 +146,23 @@ is replaced:
 3. Go through the setup (steps 1 to 3 above) with the new password. The App must get the same name as before; GitHub
    calling it "taken" means the old one is not deleted yet.
 
+## The ECE copy
+
+https://research.ece.cmu.edu/zhanglab/ serves a copy of the eight pages, made by `tools/ece_copy.py`. They load the
+stylesheet, the code, the data files and the pictures from https://zhanglab-physicalai.github.io/, so everything published
+here, in the editor or with GitHub Desktop, shows on the ECE site too, with nothing to upload. Only a change to the pages
+themselves (the menu, the footer, a page added or removed: the `*.html` files) needs a new copy uploaded:
+
+1. `python3 tools/ece_copy.py ../ece-copy` makes the copy in a new folder.
+2. The site lives in the AFS folder `/afs/ece.cmu.edu/project/zhanglab/public_html/`, which members of the AFS group
+   `xuzhang2:zhanglab-admins` can write (ECE IT, help@ece.cmu.edu, adds people). From the CMU network or VPN, in the
+   new folder: `tar cf - *.html | ssh ANDREWID@unix.andrew.cmu.edu 'aklog ece.cmu.edu && cd
+   /afs/ece.cmu.edu/project/zhanglab/public_html && tar xf -'` (it asks for the Andrew password and Duo). Keep a copy of
+   what was there first.
+
+The copy has no draft banner and no `noindex`, as the ECE address is the lab's official one; this GitHub copy keeps both so
+that search engines send people to ECE. The old site's files from 2022 are still in the AFS folder, unused.
+
 ## Testing on your own computer
 
 **Local test mode** changes the files in a folder on your computer and never touches GitHub:
