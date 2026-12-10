@@ -201,8 +201,8 @@
   function click(e) {
     e.preventDefault();
     e.stopPropagation();
-    // the page's own menu takes the editor to that page; the university's links go nowhere
-    var a = e.target.closest('nav a, .roof a');
+    // the page's own menu and footer take the editor to that page; the university's links go nowhere
+    var a = e.target.closest('nav a, .roof a, footer a');
     var to = a && ZA.pages.filter(function (p) { return p.file === a.getAttribute('href'); })[0];
     if (to) return show(to.id);
     if (a) return;

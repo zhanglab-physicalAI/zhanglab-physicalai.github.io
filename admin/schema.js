@@ -106,8 +106,6 @@
     { id: 'publications', title: 'Publication', file: 'Publications.html', files: ['publications', 'citations'], fields: [
       f('text', 'heading', 'Page title'),
       f('text', 'updated_note', 'Last-updated note', 'Under the title. It changes to today when you add a paper.'),
-      f('list', 'bold_names', 'Names in bold', 'Wherever one of these names is in an author list, it is shown in bold. ' +
-        'Write it exactly as in the author lists.', line('Name')),
       f('list', 'papers', 'Papers', 'Grouped by year, newest first. Add a new paper by its DOI.', {
         noun: 'paper', search: true, doi: true,
         summary: function (p) { return p.title; },

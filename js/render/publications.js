@@ -10,7 +10,7 @@ ZL.render.publications = function (d) {
   }
 
   function figure(f, at) {
-    if (!f) return '<div class="pf ph">Figure placeholder</div>';
+    if (!f) return '<div class="pf ph">Figure unavailable</div>';
     return '<figure class="pf"><img src="' + ZL.esc(ZL.url(f.image)) + '" alt="' + ZL.esc(f.alt) + '" width="' +
       ZL.esc(f.width) + '" height="' + ZL.esc(f.height) + '" loading="lazy"' + ZL.at(at + '.image') + '>' +
       // the lab's own figure has no licence to name
@@ -20,12 +20,9 @@ ZL.render.publications = function (d) {
 
   function paper(p, i) {
     var at = 'papers.' + i, doi = ZL.esc(p.doi);
-    var authors = p.authors.split(', ').map(function (name) {
-      return d.bold_names.indexOf(name) < 0 ? ZL.esc(name) : '<b>' + ZL.esc(name) + '</b>';
-    }).join(', ');
     return '<li data-work="' + ZL.esc(p.openalex_id) + '"' + ZL.at(at) + '><div class="pp">' +
       '<a class="pt" href="https://doi.org/' + doi + '"' + NEW_TAB + ZL.at(at + '.title') + '>' + ZL.esc(p.title) + '</a>' +
-      '<span class="pa"' + ZL.at(at + '.authors') + '>' + authors + '</span>' +
+      '<span class="pa"' + ZL.at(at + '.authors') + '>' + ZL.esc(p.authors) + '</span>' +
       '<span class="pv"><i' + ZL.at(at + '.venue') + '>' + ZL.esc(p.venue) + '</i>, ' + ZL.esc(p.year) + '</span>' +
       '<div class="pl">' +
       (p.pdf ? '<a href="' + ZL.esc(ZL.url(p.pdf)) + '"' + NEW_TAB + '>PDF</a>' : '') +

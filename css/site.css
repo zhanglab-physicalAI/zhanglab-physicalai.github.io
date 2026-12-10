@@ -34,8 +34,6 @@ p { margin:0; text-wrap:pretty; }
 .roof img { display:block; height:24px; width:auto; }
 .roof .dept { font-size:13.5px; color:var(--soft); text-decoration:none; text-align:right; }
 .roof .dept:hover { color:var(--ink); }
-footer .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; }
-footer img { display:block; height:18px; width:auto; }
 /* The university strip and the menu stay on screen together while scrolling. */
 .top { position:sticky; top:env(safe-area-inset-top,0px); z-index:9; }
 nav { background:var(--bg); border-bottom:1px solid var(--line); }
@@ -97,7 +95,20 @@ h3.sub { font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spac
 .pubgo { font-size:15.5px; color:var(--soft); }
 .pubgo a { color:var(--ink); }
 
-footer { border-top:1px solid var(--line); padding-block:30px 60px; color:var(--soft); font-size:13.5px; }
+/* The footer: dark, in four columns that fold to two and then one on narrow screens. */
+footer { margin-top:56px; padding-block:56px calc(28px + env(safe-area-inset-bottom,0px)); background:#1D1E21; color:#A9AAB0; font-size:14px; }
+footer a { color:#ECEDEF; text-decoration:none; }
+footer a:hover { text-decoration:underline; text-underline-offset:3px; }
+.foot { display:grid; grid-template-columns:2fr repeat(3, 1fr); gap:40px 32px; }
+.foot-name { font-family:var(--serif); font-size:22px; }
+.foot-lab p { max-width:380px; margin-top:10px; line-height:1.6; }
+.foot-col { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.foot-h { color:#7C7D84; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+.foot-base { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:48px; padding-top:24px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; }
+/* the university's red wordmark, shown in white as the brand asks on dark backgrounds */
+.foot-base img { display:block; height:18px; width:auto; filter:brightness(0) invert(1); }
+@media (max-width:900px) { .foot { grid-template-columns:1fr 1fr; } .foot-lab { grid-column:1 / -1; } }
+@media (max-width:480px) { .foot { grid-template-columns:1fr; } }
 
 @media (max-width:780px) {
   :root { --side:16px; }
