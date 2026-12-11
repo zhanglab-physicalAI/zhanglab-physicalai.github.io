@@ -29,10 +29,10 @@
     {
       "title": "AI for Semiconductor Discovery",
       "text": "The development of new semiconductor technologies involves navigating an enormously complex design space spanning materials, device structures, and fabrication processes. We explore AI-driven approaches that integrate physical knowledge, computational modeling, and experimental data to accelerate scientific discovery and engineering innovation. Our goal is to establish a new paradigm for semiconductor research, where artificial intelligence helps discover and engineer the physical foundations of future computing.",
-      "image": "img/research-ai-for-semiconductor-discovery.png",
+      "image": "img/research-ai-for-semiconductor-discovery.jpg",
       "alt": "An AI agent turns a transistor requirement into a design using a knowledge base, simulates it, has it fabricated in a robotic lab, and feeds the measured data back",
-      "width": 1992,
-      "height": 1271
+      "width": 1672,
+      "height": 941
     },
     {
       "title": "Optical Information Engineering",
